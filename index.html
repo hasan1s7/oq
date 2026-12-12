@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Operations HQ · Money Online Hall</title>
+<style>
+:root{color-scheme:dark;--bg:#101814;--panel:#1a261f;--floor:#253a2d;--text:#fff3db;--quiet:#bacbbb;--line:#496151;--green:#dafa9e;--gold:#ffce87;--red:#ffada5;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#293d2d,transparent 58%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1450px;margin:auto;padding:1.2rem clamp(.85rem,3vw,2.3rem)}header{padding-top:2.3rem}
+h1,h2,h3,p{margin:0 0 .7rem}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2.8rem,8vw,6rem);line-height:.94;letter-spacing:-.06em}h2{font-size:2rem;line-height:1.1}h3{margin-top:1rem}p:last-child{margin-bottom:0}
+a{color:var(--green)}button,select,textarea{font:inherit;color:inherit}button,select,.link{background:#24372a;border:1px solid var(--line);border-radius:10px;padding:.56rem .76rem}button,.link{cursor:pointer}button:hover:not(:disabled),.link:hover{border-color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--green);color:#142017;font-weight:750}.link{text-decoration:none;display:inline-block}
+.kicker,.badge{font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--green)}.badge{border:1px solid var(--line);padding:.28rem .6rem;border-radius:99px}.muted{color:var(--quiet)}.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.65rem 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;min-width:0;box-shadow:0 16px 48px #09120d4d}
+.map{background:repeating-linear-gradient(90deg,#253729 0 24px,#293d2d 24px 48px)}.floor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.room{position:relative;min-height:126px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;border:2px solid #607764;border-bottom:7px solid #122418;background:linear-gradient(140deg,#3b5744,#25382d);padding:.64rem}
+.room strong,.room small{display:block;line-height:1.13}.room small{color:var(--quiet);margin-top:.24rem}.room[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 2px #1a3021}.art{font-size:1.55rem;letter-spacing:.12em}
+.room[data-id=court]{grid-column:span 2;background:radial-gradient(at 75% 44%,#58704b,#2e4934 67%)}
+.room[data-id=boss]{background:linear-gradient(145deg,#624f37,#382d25)}.room[data-id=library]{grid-column:1/-1;min-height:78px}
+.walk{grid-column:1/-1;text-align:center;color:var(--gold);font-size:.67rem;letter-spacing:.2em;border-block:1px dashed #778c74;padding:.33rem}
+.room[data-id=court] .art{animation:breeze 5s ease-in-out infinite}@keyframes breeze{50%{transform:translateX(9px)}}.still *{animation:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.bubble{position:relative;margin:1rem 0;background:#ede8cd;color:#202d22;border-radius:12px;padding:.8rem 1rem;font-weight:650}.bubble::before{content:"";position:absolute;top:-9px;left:22px;border:9px solid transparent;border-top:0;border-bottom-color:#ede8cd}
+.result{padding:.7rem .8rem;margin:.7rem 0;background:#25372b;border-left:4px solid var(--gold);overflow-wrap:anywhere}.result.bad{border-color:var(--red)}.result.good{border-color:var(--green)}
+details{border-bottom:1px solid var(--line);padding:.65rem 0}summary{cursor:pointer;font-weight:700}details p{margin-top:.5rem}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;margin:.8rem 0}.check{display:flex;align-items:baseline;gap:.5rem;margin:.33rem 0}input{accent-color:var(--green)}.slider{display:block;margin:.65rem 0}.slider input{display:block;width:100%}
+textarea{width:100%;min-height:12rem;background:#112018;border:1px solid var(--line);border-radius:10px;padding:.65rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.45rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.87rem/1.53 ui-monospace,monospace}code{overflow-wrap:anywhere}.wide{margin-top:1rem}
+#updates{padding-left:1.4rem;margin-bottom:0}#updates time{color:var(--quiet);font-variant-numeric:tabular-nums}.spark{color:var(--gold)}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}@media(max-width:460px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}.room{min-height:110px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Citadel Operations &nbsp; / &nbsp; Floor 01</p>
+  <h1>Money Online Hall</h1>
+  <p class="muted">Recover what’s owed. Test what sells. Make the evidence survive review.</p>
+  <div class="row">
+    <span class="badge">Project showcase</span><span class="badge">Session only</span>
+    <button id="motion" type="button" aria-pressed="false">Pause ambience</button>
+    <button id="test" type="button">Run checks</button>
+  </div>
+  <p id="test-result" role="status"></p>
+</header>
+<main>
+  <div class="layout">
+    <section class="panel map" aria-labelledby="floor-title">
+      <h2 id="floor-title">The floor</h2>
+      <nav id="floor" class="floor" aria-label="Choose a room"></nav>
+      <p class="muted" style="margin-top:.7rem">Scripted specialists · real calculations · human approval.</p>
+    </section>
+    <section class="panel" id="room" aria-labelledby="room-title"></section>
+  </div>
+  <section class="panel wide" aria-labelledby="brief-title">
+    <p class="kicker">Manual dispatch</p><h2 id="brief-title">Bring a specialist’s brief to ChatGPT</h2>
+    <p>Only public instructions go into this brief. This page never sends it or reads a reply.</p>
+    <div class="row">
+      <label>Specialist <select id="brief-role"></select></label>
+      <button id="make-brief" type="button">Generate brief</button>
+      <button id="copy" type="button" class="primary">Copy brief</button>
+      <a class="link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+    </div>
+    <textarea id="brief" readonly aria-label="Generated public ChatGPT brief" spellcheck="false"></textarea>
+    <p class="muted" id="copy-status" role="status">Review, copy, then paste in the chat you choose.</p>
+  </section>
+  <section class="panel wide" aria-labelledby="tools-title">
+    <h2 id="tools-title">Field kit</h2>
+    <p>Python 3.9+; standard library only. The staffing tool needs available IANA time-zone data for non-UTC zones. No source files or records are uploaded here.</p>
+    <div class="row" id="downloads"></div>
+    <details><summary>Read the playbook, schemas, and approval drafts</summary><pre id="manual-view"></pre></details>
+    <p id="download-status" role="status" class="muted"></p>
+  </section>
+  <section class="panel wide" aria-labelledby="wire-title">
+    <h2 id="wire-title">Office wire</h2>
+    <p class="muted">Tab-local activity. Dialogue and navigation are not ticket receipts.</p>
+    <ol id="updates" aria-live="polite" aria-relevant="additions"></ol>
+  </section>
+</main>
+<footer class="muted">Fictional specialists, not autonomous workers or claimed PhDs. No checkout, account access, dispatch, live data, or persistent storage.</footer>
+
+<script type="text/plain" id="manual">
+OPERATIONS HQ · PUBLIC OPERATING PLAYBOOK
+
+Default: $0 upfront. No outreach, login, listing, purchase, or send from HQ.
+Recovery floor: $30/h; new offers target $100/h. These are thresholds, not forecasts.
+Cash = available bank-posted funds, not reserve, credit, promise, or provisional refund.
+One obligation may appear on an invoice, payout and bank statement. Count it once.
+Record candidate ID, documented gross, fees, expected bank date, evidence, deadline,
+owner, hands-on hours and probability supported by evidence. Unknown stays unknown.
+Qualified ranking: earliest evidenced bank date, then higher net, higher supported
+close probability, fewer hands-on hours. Expected net/h = probability × net / hours.
+Minimum modeled probability = hourly floor × hours / net. Include failed sales work.
+
+ROOM 01 · RECOVERY INSPECTION ORDER
+1. Undisputed overdue invoice: scope, acceptance, credits, receipts, AP owner.
+2. Available processor funds / missing transfer: ledger, bank match, trace, offsets.
+3. Duplicate capture or missing merchant refund: distinguish authorization, capture,
+   reversal and posted credit. Verify issuer-specific deadline promptly.
+4. Approved unbilled work / change order: signed authorization, hours, cap, cutoff.
+5. Unused paid SaaS/API/cloud/domain balance: metering, terms, paid vs promotional.
+6. Documented refundable deposit or rebate: agreement, deductions, proof, deadline.
+7. Reserve releases: verification, offsets, exact release date; no payout assumption.
+8. Official tax-refund trace: filed return, notice, offsets; use official authority.
+9. State unclaimed property: official state office, exact person/entity and proof.
+No invoice value, recovery timeline or close probability is supplied without records.
+
+CASH AUDIT · Input files, UTF-8 CSV; dates YYYY-MM-DD; amounts positive
+invoices.csv
+invoice_id,client_key,due_date,currency,net_due,applied_paid,status
+net_due is face value after posted credits. Applied payment is net of reversals.
+Statuses: open, paid, void, draft, disputed. One row per unique invoice.
+transactions.csv
+source,account,txn_id,date,merchant_key,currency,amount,kind
+Use posted rows only, with one authoritative source per spend stream. Kind:
+charge, refund, other. Use distinct merchant keys for distinct subscriptions.
+usage.csv (optional)
+merchant_key,currency,review_from,review_to,usage_events
+Zero only if verified coverage is complete; omit unknown usage.
+python cash_audit.py --invoices invoices.csv --transactions transactions.csv --as-of 2026-12-12 --out flags.csv
+Replace the example date with your reconciliation date. Optional: --usage usage.csv.
+Do not sum amount_hint. Reconcile credits independently. The scan flags candidate
+patterns, not refund eligibility. Target 10 minutes after canonical export mapping.
+
+COLLECTION / REFUND DRAFTS · Review locally; do not put completed versions on Pages.
+1. Hi [CLIENT_NAME], my reconciled ledger shows [AMOUNT] unpaid on [INVOICE_ID],
+   due [DUE_DATE]. Attached are the invoice and [ACCEPTANCE_REFERENCE]. Please
+   confirm a payment date by [REPLY_DATE] or share the remittance reference.
+2. Hi [VENDOR_NAME] Billing, please review [AMOUNT] in unused paid credit under
+   [INVOICE_ID] before [DUE_DATE]. The records show [VERIFIED_USAGE_FACT]. Can you
+   confirm cash refund eligibility, amount and timing? Please leave service unchanged.
+3. Hi [PROCESSOR_NAME] Support, please reconcile [TRANSACTION_ID] / [INVOICE_ID]
+   for [AMOUNT], expected [DUE_DATE]. Your ledger shows [PROCESSOR_STATUS]; my
+   statement shows [BANK_STATUS]. What is the release condition or trace reference?
+   Follow formal issuer procedures separately, where applicable.
+
+ROOM 02 · ASSET VAULT · Internal proposal examples, not live listings
+A. Staffing Simulator / Diagnostic Starter Kit.
+   Solo $149: local runner, synthetic fixtures, schema, tests, example report.
+   Team $249: plus multi-site example, reproducible Bayesian notebook and HMC guide.
+   Setup $750: Team plus one mapping call, one sample review and one rerun, max 2.5h.
+   Buyer: fractional ops consultant or multi-unit operator.
+   Copy: Find store-hours worth investigating before you change schedules. See
+   utilization, infeasible hours and slower-service sensitivity in a local report.
+   No live POS access, measured waits, staffing changes or guaranteed savings.
+B. Local-First Dispatch / MV3 Verification Harness.
+   Solo $99: localhost fixture, MV3 example, Playwright assertions and run guide.
+   Team $199: plus replay and restart cases, fault matrix, redacted CI schema.
+   Setup $650: Team plus one review, one session and findings, max 2h.
+   Buyer: extension builder or local-first QA team.
+   Copy: Prove what your UI does after a double-click, restart or ambiguous receipt.
+   One local intent is not a matching receipt. Unknown means inspect, never resend.
+   No production targets, third-party login, credential access or real submit paths.
+Illustrative net only. With 12.9% + $0.80 modeled digital fees: staffing Solo/Team
+$128.98/$216.08; harness $85.43/$172.53. With modeled $5 + 0.4% invoice fees:
+staffing setup $742.00; harness setup $642.40. Replace with actual rail fees,
+refund exposure, settlement schedule and minimums before approving. Include
+packaging hours on first sale. No held payout counts as cash.
+Release allowlist: README, license/notices, schema, authored code, generated
+fixtures, locked test environment, verified sample outputs. Exclude .git, .env,
+profiles, cookies, traces, HAR, source maps with private paths, raw exports,
+SQLite dumps, historical notebook outputs, production URLs and /c/ private routes.
+Review ownership of every shipped file; no sanitized copy of client data in demo.
+Repack from a clean directory; inspect exact archive, test offline/loopback only,
+review rendered outputs, and record archive hash plus sign-off. Scanner != proof.
+Day 1: make one measured synthetic proof; cap 60 min each. Day 2: propose an
+approved teardown in a relevant community. Day 3: up to five reviewed warm asks.
+Day 4: qualify role, concrete need, workable input and next step at stated price.
+Day 5: one fit check or one wording change, no feature build. Day 6: ask for quote
+intent. Day 7: zero qualified leads or three validation hours with no usable proof
+means terminated_low_efficiency. A like is not demand. Stage, do not auto-launch.
+
+ROOM 03 · FIVE-DAY LABOR & DEMAND DIAGNOSTIC
+Proposed fixed fee $1,250; $625 before kickoff and $625 invoiced on delivery.
+At illustrative $5 + 0.4% per installment: $617.50 each, $1,235 total net.
+2–5 sites, one comparable station, same 90 days. Require an accepted scrubbed
+48-hour sample per site, entry-time orders, whole-hour concurrent effective
+servers derived by client from punches and station assignments, explicit closures,
+timezone, reconciled totals, rated capacity, service-rate basis and loss weights.
+No identifiers, raw punches, POS credentials, integrations or custom forecasts.
+Kickoff after accepted export, approved scope and posted initial payment.
+Five business days: validate (60m), baseline (60m), stress (75m), write (60m),
+readout/correction reserve (75m). 5.5h delivery budget; sales time is separate.
+Accept one row per open hour, totals reconciled, undefined waits flagged, sensitivity
+and action CSV plus Markdown, 30-minute readout and one mapping/calculation correction
+requested within three business days. Agree retention and deletion before receiving
+any data. No measured wait or savings claim. One bounded mapping clarification;
+stop on unresolved timestamps or coverage. Extra scope requires separate approval.
+
+STAFFING CSV SCHEMAS · fictional examples only
+hourly.csv
+site_id,hour_utc,orders,servers,is_open
+S01,2026-09-01T00:00:00Z,0,0,0
+sites.csv
+site_id,timezone,mu_per_hr,max_servers,min_servers,wait_target_min,rho_cap,over_cost_per_server_hour,under_cost_per_server_hour
+S01,UTC,18,10,1,5,0.85,22,45
+Both examples show format only; a run requires 2–5 complete site series.
+python sprint_diagnostic.py --self-test
+python sprint_diagnostic.py --sites sites.csv --hours hourly.csv --out-dir delivery_001
+Use a new output directory. A partially written directory is failed, not deliverable.
+Rates are in-sample site × weekday × local hour means. Station coverage must cover
+the whole bucket; no silent rounding. UTC keys preserve repeated local hours.
+Asymmetric penalties compare actual staffing to the least staffing meeting both
+targets; they are not saved dollars. Review ±20% service-rate sensitivity.
+
+WARM OUTREACH DRAFTS · no send
+Past ops contact: Hi [CONTACT_NAME] — I’m offering a $1,250 five-day diagnostic for
+2–5 locations: identify store-hours worth checking for demand and coverage mismatch.
+No POS login or schedule changes. Want the input checklist?
+Franchise GM: Hi [CONTACT_NAME] — Are queues or quiet-hour coverage a current
+problem at [ORGANIZATION_NAME]? I can compare 2–5 sites and show which hours to
+verify first. $1,250 fixed fee. Can your team export a scrubbed 48-hour sample?
+Fractional CFO / agency: Hi [CONTACT_NAME] — If a multi-unit client is weighing
+labor changes, I have a $1,250 diagnostic using hourly aggregate orders and
+station coverage. Want the sample action table and checklist to test fit?
+
+KILL AND REPLICATION
+No proof or expired eligibility: stop that claim, preserve any live deadline.
+Unknown send result: uncertain; operator inspects, no automatic repeat.
+No clean sample: no kickoff. IP contamination: quarantine, clean-room or cull.
+Ten approved warm sends with zero replies five business days after last send:
+terminate that cohort, no automated follow-up. Zero leads by Day 7: stop asset test.
+A documented qualifying result, confirmed by operator, may stage DUP-source:
+recovery next three same-type claims; asset one cohort up to five or one revision;
+sprint one equivalent client. Repeat all gates. Human Go required, no spend.
+No broad rollout on a reply or anecdote. Never equate demand with settled cash.
+
+BROWSER ACCEPTANCE
+Try an empty boss packet, then re-review after adopting a peer amendment.
+Try staging without an outcome and twice after attestation. Check one stage maximum
+per packet per tab. Change a required check: prior approval must no longer be current.
+Save both scripts, run staffing self-test, and use fictional audit CSVs first.
+Reload to establish tab state disappears. Check keyboard navigation and small screen.
+</script>
+
+<script type="text/plain" id="audit">
+#!/usr/bin/env python3
+"""Local cash triage. Flags are leads, not entitlements."""
+import argparse
+import csv
+import re
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+INV = "invoice_id,client_key,due_date,currency,net_due,applied_paid,status"
+TX = "source,account,txn_id,date,merchant_key,currency,amount,kind"
+USE = "merchant_key,currency,review_from,review_to,usage_events"
+
+def rows(path, header):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        if rd.fieldnames != header.split(","):
+            raise ValueError(f"{path.name}: expected {header}")
+        for n, row in enumerate(rd, 2):
+            if None in row or any(x is None or not x.strip() for x in row.values()):
+                raise ValueError(f"{path.name}:{n}: wrong or empty fields")
+            yield tuple(row[k].strip() for k in rd.fieldnames)
+
+def day(s):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        raise ValueError("Expected YYYY-MM-DD")
+    return date.fromisoformat(s)
+
+def amt(s):
+    if not re.fullmatch(r"\d{1,14}(?:\.\d{1,2})?", s, re.ASCII):
+        raise ValueError("Expected nonnegative decimal with up to two decimal places")
+    return Decimal(s).quantize(Decimal("0.01"))
+
+def cur(s):
+    if not re.fullmatch(r"[A-Z]{3}", s):
+        raise ValueError("Expected uppercase three-letter currency")
+    return s
+
+def safe(v):
+    return "'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v
+
+def scan(a):
+    flags, seen, windows = [], set(), {}
+    charges, refunds = defaultdict(list), set()
+    def add(flag, currency, value, ref, related, when, verify):
+        flags.append((flag, currency, value, ref, related, when,
+                      (a.as_of - when).days, verify))
+    for i, client, due, c, face, paid, status in rows(a.invoices, INV):
+        c, due, net = cur(c), day(due), amt(face) - amt(paid)
+        if i in seen or status not in {"open", "paid", "void", "draft", "disputed"}:
+            raise ValueError("Duplicate invoice or invalid status")
+        seen.add(i)
+        if net < 0 or (status == "paid" and net != 0):
+            add("invoice_reconcile", c, "", i, "", due, "Check ledger and applied credits")
+        elif net > 0 and status == "disputed":
+            add("disputed", c, "", i, "", due, "Resolve dispute before collection")
+        elif net > 0 and status == "open" and due < a.as_of:
+            add("overdue", c, net, i, "", due, "Match acceptance, bank and credits")
+    if a.usage:
+        for m, c, start, end, events in rows(a.usage, USE):
+            key, start, end = (m, cur(c)), day(start), day(end)
+            if key in windows or not start <= end <= a.as_of or not re.fullmatch(r"\d{1,12}", events):
+                raise ValueError("Invalid or duplicate usage window")
+            windows[key] = start, end, int(events)
+    seen.clear()
+    for src, account, i, d, m, c, value, kind in rows(a.transactions, TX):
+        key, d, c, value = (src, account, i), day(d), cur(c), amt(value)
+        if key in seen or d > a.as_of or kind not in {"charge", "refund", "other"}:
+            raise ValueError("Duplicate transaction, future date or invalid kind")
+        seen.add(key)
+        ref = " / ".join(key)
+        if value and kind == "charge":
+            charges[m, c, value].append((d, ref))
+        elif value and kind == "refund":
+            refunds.add((m, c))
+            add("posted_refund", c, "", ref, m, d, "Link to original charge before claiming")
+    for (m, c, value), items in sorted(charges.items()):
+        items.sort()
+        suffix = "; merchant has posted credit(s)" if (m, c) in refunds else ""
+        for prev, current in zip(items, items[1:]):
+            d, ref = current
+            if (d - prev[0]).days <= 2:
+                add("possible_duplicate", c, value, ref, prev[1], d,
+                    "Verify two captures for one obligation" + suffix)
+        dates = sorted({d for d, _ in items})
+        for name, lo, hi, n in (("weekly", 6, 8, 4), ("monthly", 25, 35, 3)):
+            for i in range(len(dates) - n + 1):
+                seq = dates[i:i+n]
+                if all(lo <= (b-a).days <= hi for a, b in zip(seq, seq[1:])):
+                    add(name+"_pattern", c, value, m, " / ".join(map(str, seq)),
+                        seq[-1], "Check renewal, seat ownership and use" + suffix)
+        if (m, c) in windows:
+            start, end, count = windows[m, c]
+            if count == 0:
+                for d, ref in items:
+                    if start <= d <= end:
+                        add("zero_use_window", c, value, ref, m, d,
+                            "Check covered service period and terms" + suffix)
+    return sorted(flags, key=lambda r: (r[0] != "overdue", r[1],
+                  -r[2] if r[0] == "overdue" else 0, r[0], -r[6], r[3]))
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("invoices", "transactions", "out"):
+        p.add_argument("--"+name, required=True, type=Path)
+    p.add_argument("--usage", type=Path)
+    p.add_argument("--as-of", required=True, type=day)
+    a = p.parse_args()
+    try:
+        flags = scan(a)
+        with a.out.open("x", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow("flag,currency,amount_hint,reference,related_reference,date,age_days,verification_required".split(","))
+            w.writerows([safe(v) for v in row] for row in flags)
+    except (ValueError, OSError, ArithmeticError, csv.Error) as e:
+        p.exit(2, f"Audit blocked: {e}\n")
+    print(f"{len(flags)} review flags. Do not sum amount_hint.")
+
+if __name__ == "__main__":
+    main()
+</script>
+
+<script type="text/plain" id="diagnostic">
+#!/usr/bin/env python3
+"""Local 90-day, 2–5 site staffing diagnostic. No external services."""
+import argparse
+import csv
+import math
+import re
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from statistics import fmean
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+HOUR = timedelta(hours=1)
+N = 2160
+H = "site_id,hour_utc,orders,servers,is_open"
+S = ("site_id,timezone,mu_per_hr,max_servers,min_servers,wait_target_min,"
+     "rho_cap,over_cost_per_server_hour,under_cost_per_server_hour")
+FIELDS = ("site_id,hour_utc,local_hour,orders,servers,profile_n,lambda_per_hr,"
+          "p90_orders,mu_per_hr,rho,p_wait,mean_queue_min,status,target_servers,"
+          "target_wait_min,slow_target,fast_target,over_server_hours,"
+          "under_server_hours,over_cost_usd,under_cost_usd,modeled_loss_usd,action").split(",")
+
+def rows(path, head):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        if rd.fieldnames != head.split(","):
+            raise ValueError(f"{path.name}: expected {head}")
+        for n, row in enumerate(rd, 2):
+            if None in row or any(x is None or not x.strip() for x in row.values()):
+                raise ValueError(f"{path.name}:{n}: wrong or empty fields")
+            yield tuple(row[k].strip() for k in rd.fieldnames)
+
+def whole(s, lo, hi):
+    if not re.fullmatch(r"[0-9]{1,7}", s) or not lo <= int(s) <= hi:
+        raise ValueError(f"Expected integer in [{lo}, {hi}]")
+    return int(s)
+
+def real(s, lo, hi):
+    x = float(s)
+    if not math.isfinite(x) or not lo <= x <= hi:
+        raise ValueError(f"Expected finite number in [{lo}, {hi}]")
+    return x
+
+def timestamp(s):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:00:00Z", s):
+        raise ValueError("Expected UTC hour YYYY-MM-DDTHH:00:00Z")
+    return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+def queue(lam, mu, c):
+    if c == 0:
+        return None, None, None, "UNSTAFFED_DEMAND" if lam else "UNSTAFFED_ZERO_PROFILE"
+    rho = lam/(mu*c)
+    if rho >= 1:
+        return rho, None, None, "UNSTABLE"
+    b, a = 1., lam/mu
+    for k in range(1, c+1):
+        b = a*b/(k+a*b)
+    p = b/(1-rho+rho*b)
+    return rho, p, 60*p/(mu*c-lam), "STABLE"
+
+def target(lam, mu, floor, cap, wait_max, rho_max):
+    for c in range(floor, cap+1):
+        rho, _, w, _ = queue(lam, mu, c)
+        if w is not None and rho <= rho_max and w <= wait_max:
+            return c, w
+    return None, None
+
+def load(site_path, hour_path):
+    sites = {}
+    for s, tz, mu, cap, floor, w, rho, over, under in rows(site_path, S):
+        if not re.fullmatch(r"S[0-9]{2,4}", s) or s in sites:
+            raise ValueError("Use unique anonymized site IDs such as S01")
+        cap = whole(cap, 1, 200)
+        sites[s] = (ZoneInfo(tz), real(mu, .001, 10000), cap, whole(floor, 1, cap),
+                    real(w, .001, 1440), real(rho, .001, .999),
+                    real(over, 0, 1e6), real(under, 0, 1e6))
+    if not 2 <= len(sites) <= 5:
+        raise ValueError("Expected 2–5 sites")
+    data = {s:{} for s in sites}
+    for s, raw, n, c, opened in rows(hour_path, H):
+        t = timestamp(raw)
+        if s not in data or t in data[s]:
+            raise ValueError("Unknown site or duplicate site/hour")
+        if len(data[s]) >= N:
+            raise ValueError("More than 2160 hours for one site")
+        n, c, opened = whole(n, 0, 1_000_000), whole(c, 0, sites[s][2]), whole(opened, 0, 1)
+        if not opened and (n or c):
+            raise ValueError("Closed station hour must have zero orders and staff")
+        data[s][t] = n, c, opened
+    starts = set()
+    for s, site_rows in data.items():
+        times = sorted(site_rows)
+        if len(times) != N or any(b-a != HOUR for a,b in zip(times,times[1:])):
+            raise ValueError(f"{s}: expected 2160 contiguous UTC hours")
+        if not any(opened for _,_,opened in site_rows.values()):
+            raise ValueError(f"{s}: at least one open hour required")
+        starts.add(times[0])
+    if len(starts) != 1:
+        raise ValueError("Sites must share the same UTC analysis window")
+    return sites, data, starts.pop()
+
+def analyze(sites, data):
+    actions, peaks = [], []
+    for s, (tz, mu, cap, floor, wait_max, rho_max, over, under) in sorted(sites.items()):
+        groups = defaultdict(list)
+        for t,(n,c,opened) in sorted(data[s].items()):
+            if opened:
+                local = t.astimezone(tz)
+                groups[local.weekday(), local.hour].append((t,local,n,c))
+        profiles = []
+        for (weekday, hour), v in sorted(groups.items()):
+            values = sorted(n for _,_,n,_ in v)
+            lam, p90 = fmean(values), values[math.ceil(.9*len(v))-1]
+            profiles.append((lam, weekday, hour, len(v), p90))
+            k, kw = target(lam, mu, floor, cap, wait_max, rho_max)
+            slow,_ = target(lam, .8*mu, floor, cap, wait_max, rho_max)
+            fast,_ = target(lam, 1.2*mu, floor, cap, wait_max, rho_max)
+            for t,local,n,c in v:
+                rho,p,w,state = queue(lam,mu,c)
+                oh = uh = oc = uc = loss = None
+                if k is not None:
+                    oh,uh = max(0,c-k),max(0,k-c)
+                    oc,uc = round(oh*over,2),round(uh*under,2)
+                    loss = round(oc+uc,2)
+                if c == 0 and n:
+                    action = "VERIFY_ORDERS_WITH_NO_STAFF"
+                elif k is None:
+                    action = "NO_FEASIBLE_BASELINE"
+                elif len(v) < 4:
+                    action = "LOW_SAMPLE_VALIDATE"
+                elif c < k:
+                    action = "CHECK_CAPACITY_SHORTFALL"
+                elif c > k and (slow is None or c <= slow):
+                    action = "HOLD_RATE_SENSITIVE"
+                elif c > k:
+                    action = "REVIEW_REDEPLOYMENT_NO_AUTO_CUT"
+                else:
+                    action = "MONITOR_BASELINE"
+                actions.append(dict(zip(FIELDS, (s,iso(t),local.isoformat(),n,c,len(v),
+                    lam,p90,mu,rho,p,w,state,k,kw,slow,fast,oh,uh,oc,uc,loss,action))))
+        peaks.append((s,*min(profiles,key=lambda x:(-x[0],x[1],x[2]))))
+    actions.sort(key=lambda r:(
+        r["action"] not in {"VERIFY_ORDERS_WITH_NO_STAFF","NO_FEASIBLE_BASELINE"}
+        and r["status"] not in {"UNSTABLE","UNSTAFFED_DEMAND"},
+        -(r["modeled_loss_usd"] or 0),-r["lambda_per_hr"],r["site_id"],r["hour_utc"]))
+    return actions,peaks
+
+def report(actions, peaks, start, totals):
+    days = ("Mon","Tue","Wed","Thu","Fri","Sat","Sun")
+    lines = ["# Multi-location staffing diagnostic","",
+        f"UTC window: {iso(start)} to {iso(start+N*HOUR)} (end exclusive).",
+        f"Observed input orders: {sum(totals.values()):,}; modeled open hours: {len(actions):,}.",
+        "Orders by site: " + ", ".join(f"{s}={n:,}" for s,n in sorted(totals.items())),
+        "Infeasible baseline hours: " + str(sum(r["target_servers"] is None for r in actions)),
+        "Unstable or unstaffed demand hours: " + str(sum(r["status"] in
+            {"UNSTABLE","UNSTAFFED_DEMAND"} for r in actions)),
+        "", "## Peak average demand by site", "",
+        "| Site | Local time | Mean orders/h | Samples | Empirical P90 |",
+        "|---|---|---:|---:|---:|"]
+    for s,lam,d,h,n,p in peaks:
+        lines.append(f"| {s} | {days[d]} {h:02}:00 | {lam:.2f} | {n} | {p} |")
+    lines += ["","## First ten hours to validate","",
+        "| Site | Local hour | Staff → target | Status | Modeled penalty USD | Action |",
+        "|---|---|---|---|---:|---|"]
+    for r in actions[:10]:
+        k = r["target_servers"] if r["target_servers"] is not None else "undefined"
+        loss = r["modeled_loss_usd"]
+        money = "undefined" if loss is None else f"{loss:.2f}"
+        lines.append(f'| {r["site_id"]} | {r["local_hour"]} | {r["servers"]} → {k} | '
+                     f'{r["status"]} | {money} | {r["action"]} |')
+    lines += ["","## Validate before changing coverage","",
+        "1. Spot-check entry timestamps, orders with no staff, and effective station coverage.",
+        "2. Observe service times in busy windows; review the ±20% service-rate cases.",
+        "3. Review any redeployment with the operator, including minimum coverage.",
+        "", "This is an in-sample M/M/c screening model, not measured wait or a forecast. "
+        "It assumes pooled interchangeable servers and steady conditions. Blanks in CSV "
+        "mean undefined, not zero. Modeled penalties are not payroll savings or lost sales."]
+    return "\n".join(lines)+"\n"
+
+def run(site_path, hour_path, out):
+    sites,data,start = load(site_path,hour_path)
+    actions,peaks = analyze(sites,data)
+    totals = {s:sum(n for n,_,_ in rs.values()) for s,rs in data.items()}
+    md = report(actions,peaks,start,totals)
+    out.mkdir()
+    with (out/"actions.csv").open("x",encoding="utf-8",newline="") as f:
+        w = csv.DictWriter(f,fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(actions)
+    with (out/"executive_summary.md").open("x",encoding="utf-8") as f:
+        f.write(md)
+
+def self_test():
+    from tempfile import TemporaryDirectory
+    def check(ok, msg):
+        if not ok:
+            raise AssertionError(msg)
+    check(math.isclose(queue(5,10,1)[2],6),"M/M/1 analytic case")
+    check(queue(36,12,3)[2] is None,"Capacity boundary")
+    check(queue(30,9.6,3)[2] is None,"Slower scenario")
+    check(queue(0,10,1)[2] == 0,"No arrivals")
+    check(queue(1,10,0)[3] == "UNSTAFFED_DEMAND","Zero servers")
+    check(target(20,10,1,2,5,.85) == (None,None),"Infeasible target")
+    with TemporaryDirectory() as root:
+        root = Path(root)
+        sites,hours,out = root/"sites.csv",root/"hourly.csv",root/"result"
+        sites.write_text(S+"\nS01,UTC,10,3,1,5,.85,20,45\nS02,UTC,10,3,1,5,.85,20,45\n",
+                         encoding="utf-8")
+        start = timestamp("2026-09-01T00:00:00Z")
+        with hours.open("w",encoding="utf-8",newline="") as f:
+            w = csv.writer(f)
+            w.writerow(H.split(","))
+            for s,c in (("S01",1),("S02",3)):
+                for i in range(N):
+                    w.writerow((s,iso(start+i*HOUR),5,c,1))
+        run(sites,hours,out)
+        with (out/"actions.csv").open(encoding="utf-8",newline="") as f:
+            r = list(csv.DictReader(f))
+        check(len(r)==2*N,"Output cardinality")
+        check(any(x["site_id"]=="S01" and x["target_servers"]=="2" and
+                  float(x["under_cost_usd"])==45 for x in r),"Under penalty")
+        check(any(x["site_id"]=="S02" and x["target_servers"]=="2" and
+                  float(x["over_cost_usd"])==20 for x in r),"Over penalty")
+        check("21,600" in (out/"executive_summary.md").read_text(encoding="utf-8"),"Totals")
+        with hours.open("a",encoding="utf-8") as f:
+            f.write("S01,2026-09-01T00:00:00Z,5,1,1\n")
+        try:
+            load(sites,hours)
+        except ValueError as e:
+            check("duplicate" in str(e),"Duplicate failed for the right reason")
+        else:
+            raise AssertionError("Duplicate passed")
+    print("Synthetic self-test passed.")
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for n in ("sites","hours","out-dir"):
+        p.add_argument("--"+n,type=Path)
+    p.add_argument("--self-test",action="store_true")
+    a = p.parse_args()
+    try:
+        if a.self_test:
+            if any((a.sites,a.hours,a.out_dir)):
+                p.error("Use --self-test alone")
+            self_test()
+        else:
+            if not all((a.sites,a.hours,a.out_dir)):
+                p.error("Provide --sites, --hours and --out-dir")
+            run(a.sites,a.hours,a.out_dir)
+            print("Wrote actions.csv and executive_summary.md.")
+    except (ValueError,OSError,ZoneInfoNotFoundError,csv.Error,AssertionError,ArithmeticError) as e:
+        p.exit(2,f"Diagnostic blocked: {e}\n")
+
+if __name__ == "__main__":
+    main()
+</script>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function node(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+function btn(text,fn,cls){
+  const b=node("button",text,cls);b.type="button";b.addEventListener("click",fn);return b;
+}
+function option(label,value){const o=node("option",label);o.value=value;return o}
+const rooms={
+  rec:{name:"Recovery Desk",who:"Mara Vale",field:"Forensic accounting",art:"▤ 🪴",talk:[
+    "Show me the amount after credits, not the invoice face value.",
+    "An invoice, a transfer, and a bank post can be the same money.",
+    "An unanswered request is not permission to send it twice."]},
+  quant:{name:"Quant Lab",who:"Inez Rao",field:"Stochastic systems",art:"∿ ☕",talk:[
+    "At full utilization, stop quoting steady-state wait.",
+    "Stress slower service before proposing a staffing cut.",
+    "Order closeout is not the same as arrival."]},
+  vault:{name:"Asset Vault",who:"Sol Mercer",field:"Product experiments",art:"▣ 🌿",talk:[
+    "Ask the price question before polishing the repo.",
+    "A like is not a buyer with a workable input.",
+    "The cleanest client export is the one we never ship."]},
+  court:{name:"Courtyard",who:"Peer Review",field:"Methods exchange · Miso the resident cat",art:"🌳 🐈 🌿",talk:[
+    "Bring a method another desk can test.",
+    "Miso has taken the sunny chair. This does not affect a verdict.",
+    "A lesson counts when it changes a check."]},
+  boss:{name:"Boss Office",who:"Director Sloane",field:"Evidence review",art:"◆ 🖋",talk:[
+    "Tell me what you checked and what would overturn it.",
+    "Ready is not sent. Sent is not accepted. Accepted is not cash.",
+    "I’ll stage one repeat, not an open-ended rollout."]},
+  verify:{name:"Verification Bay",who:"Noor Park",field:"Reproducibility engineering",art:"⌗ 🖥",talk:[
+    "A visible success banner is not a matching receipt.",
+    "Use a fresh localhost fixture and assert durable outcomes.",
+    "Unknown after intent? Inspect once. Never automatically repeat."]},
+  sprint:{name:"Sprint Studio",who:"Elena Ortiz",field:"Operations measurement",art:"◫ 📋",talk:[
+    "A 48-hour sample should be able to disqualify the job.",
+    "One station, one data owner, one agreed scope.",
+    "A report cannot rescue invented concurrency."]},
+  library:{name:"Research Library",who:"Research Notes",field:"Five working papers",art:"▥ ▤",talk:[
+    "Every note has a method, a counterexample, and a decision.",
+    "Synthetic evidence can validate logic, not a customer outcome."]}
+};
+const papers={
+  rec:["R-01 · One obligation, one recovery",
+    "Join invoice, credit, remittance, processor payout and bank post by evidence, not amount alone.",
+    "Synthetic: invoice 100, credit 20, applied receipt 50. Open balance 30. A matched deposit of 50 is not a second claim.",
+    "If evidence conflicts, block collection. Check rail-specific formal deadlines independently."],
+  quant:["Q-01 · The service-rate cliff",
+    "Use Erlang C below capacity for one pooled station. Stress service rate at ±20%. For Bayesian modeling, use posterior-predictive replication and a separate holdout.",
+    "Synthetic: 30 arrivals/h, three servers at 12/h each, mean queue wait ≈7.02 min. At 9.6/h each, no finite steady-state wait.",
+    "Inspect upper-tail counts, busy-window dispersion, divergences and effective samples before relying on model output."],
+  vault:["V-01 · Test price before building",
+    "Fix a proof, audience, price and seven-day test window. Require role, use case, input readiness and next step to qualify.",
+    "Synthetic: 20 likes and two friendly replies without workable data still yield zero qualified leads.",
+    "At zero by Day 7, stop this test; the result does not disprove the whole market."],
+  verify:["X-01 · Outcomes under interruption",
+    "Use isolated localhost fixtures; assert intent counts, matching receipts and transition order across failures.",
+    "Synthetic: double click followed by restart with no matching receipt is one uncertain intent, not success.",
+    "Pre-intent cancellation means no write. Post-intent absence means inspect; no automatic retry."],
+  sprint:["S-01 · A sample that can disqualify",
+    "Inspect 48 UTC hourly buckets per site, closures, order-entry times, station coverage, and totals before accepting the full export.",
+    "Repeated local clock hour may be valid; duplicate UTC bucket is not. Closed rows carrying orders require reconciliation.",
+    "Allow one mapping clarification. Stop before kickoff if inputs remain ambiguous."]
+};
+const packets={
+  REC:{label:"Recovery · one reconciled obligation",owner:"Recovery Desk",next:"Review one documented claim before any contact.",
+    scope:"Next three same-type claims",checks:{net:"Open balance reconciles to credits, payments and reversals.",
+      authority:"Acceptance, counterparty, and billing authority are documented.",
+      deadline:"Deadline and intended recipient have been verified locally."}},
+  AST:{label:"Asset · one clean proof package",owner:"Asset Vault",next:"Review one proof and one bounded audience test.",
+    scope:"One cohort of up to five, or one revision",checks:{rights:"The exact release files have documented distribution rights.",
+      privacy:"The staged package cleared private-data and credential review.",
+      proof:"A synthetic proof reproduced with its limitations disclosed.",
+      budget:"Price, bounded audience, three-hour cap, and Day 7 stop are set."}},
+  SPR:{label:"Sprint · one client, $1,250 proposed",owner:"Sprint Studio",next:"Review the signed scope and clean sample before kickoff.",
+    scope:"One client under the same scope",checks:{scope:"Client accepted the fixed price, exclusions, and 2–5 site scope.",
+      sample:"The scrubbed sample passed coverage, timestamp, and total checks.",
+      model:"Service rate and cost weights are agreed or clearly labeled.",
+      hours:"Sales and delivery hours fit the economic floor."}}
+};
+const lessons=[
+  {id:"rx",notes:["rec","verify"],name:"Recovery ↔ Verification",
+   exchange:"Mara separates a refund promise from a bank post. Noor adds a single claim ID and an explicit uncertain state.",
+   changes:[["REC","dedup","One obligation has one claim ID; any ambiguous prior send was inspected."],
+            ["AST","intent","The localhost test distinguishes intent, matching receipt, and uncertainty."]]},
+  {id:"qs",notes:["quant","sprint"],name:"Quant ↔ Sprint",
+   exchange:"Inez tests slower service. Elena makes order-entry clock verification a prerequisite.",
+   changes:[["SPR","slow","Slower-service sensitivity and any reversal were reviewed."],
+            ["SPR","clock","Entry timestamps match one known busy window."]]},
+  {id:"vx",notes:["vault","verify"],name:"Asset Vault ↔ Verification",
+   exchange:"Sol needs a proof a buyer can reproduce. Noor pins fixture and expected results instead of publishing only a screenshot.",
+   changes:[["AST","repro","A second clean run agreed with the pinned fixture result."]]}
+];
+const timeId=new Date().toISOString().replace(/\D/g,"");
+const seed=new Uint32Array(1);crypto.getRandomValues(seed);
+const state={
+  room:"court",packet:"REC",seen:new Set(),adopted:new Set(),talk:{},
+  queue:{lambda:30,mu:12,c:3},p:Object.fromEntries(Object.keys(packets).map(k=>[
+    k,{id:`HQ-${k}-${timeId}-${seed[0].toString(16)}`,checks:{},outcome:"",
+       verdict:"",receipt:null,dup:false,dupReceipt:null}
+  ]))
+};
+const signals={cash:"Bank-posted available cash",demand:"Price-qualified demand",delivery:"Paid engagement and accepted delivery"};
+function allowed(k,v){return v==="cash"||(k==="AST"&&v==="demand")||(k==="SPR"&&v==="delivery")}
+function required(k,adopted){
+  return Object.entries(packets[k].checks).concat(lessons.filter(l=>adopted.has(l.id))
+    .flatMap(l=>l.changes.filter(row=>row[0]===k).map(row=>row.slice(1))));
+}
+function missing(k,adopted,checks){return required(k,adopted).filter(([id])=>checks[id]!==true)}
+function wire(text){
+  const r=node("li"),t=node("time",new Date().toISOString().slice(11,19)+"Z");
+  r.append(t,document.createTextNode(" · "+text));$("updates").prepend(r);
+  if($("updates").children.length>20)$("updates").lastElementChild.remove();
+}
+function download(name,text,mime){
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const a=node("a");a.href=url;a.download=name;document.body.append(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function receipt(ticket_id,stage,sanitized_summary){
+  return {ticket_id,stage,timestamp:new Date().toISOString(),sanitized_summary};
+}
+function invalidate(k){
+  const p=state.p[k];p.verdict="";p.receipt=null;
+  // Never allow a second duplication in the same tab, even after edits.
+  p.dupReceipt=null;
+}
+function queue(lambda,mu,c){
+  if(!Number.isFinite(lambda)||!Number.isFinite(mu)||lambda<0||mu<=0||!Number.isInteger(c)||c<1)
+    throw new RangeError("invalid queue input");
+  const rho=lambda/(mu*c);
+  if(rho>=1)return {rho,wait:null};
+  let b=1,a=lambda/mu;
+  for(let k=1;k<=c;k++)b=a*b/(k+a*b);
+  return {rho,wait:60*(b/(1-rho+rho*b))/(mu*c-lambda)};
+}
+function gotoRoom(k,packet){
+  state.room=k;if(packet)state.packet=packet;render(true);
+}
+function renderMap(){
+  const map=$("floor");map.replaceChildren();
+  for(const k of Object.keys(rooms)){
+    if(k==="court")map.append(node("div","▲ CENTRAL WALKWAY ▲","walk"));
+    const r=rooms[k],b=btn("",()=>gotoRoom(k),"room");
+    b.dataset.id=k;b.setAttribute("aria-pressed",String(state.room===k));
+    const art=node("span",r.art,"art");art.setAttribute("aria-hidden","true");
+    const label=node("span");label.append(node("strong",r.name),node("small",r.who));
+    b.append(art,label);map.append(b);
+  }
+}
+function paper(k){
+  const [title,method,counter,decision]=papers[k],d=node("details");
+  d.append(node("summary",title),node("p",rooms[k].who+" · fictional author","kicker"));
+  for(const [label,text] of [["Method",method],["Counterexample",counter],["Decision",decision]])
+    d.append(node("p",label+": "+text));
+  const b=btn(state.seen.has(k)?"Read this session":"Mark read",()=>{
+    state.seen.add(k);b.disabled=true;b.textContent="Read this session";wire(title+" marked read.");
+  });
+  b.disabled=state.seen.has(k);d.append(b);return d;
+}
+function courtyard(out){
+  out.append(node("h3","Peer review table"));
+  for(const l of lessons){
+    const d=node("details");d.open=true;
+    const done=state.adopted.has(l.id);
+    d.append(node("summary",l.name+(done?" · adopted":"")),node("p",l.exchange));
+    const ul=node("ul");
+    for(const [packet,,text] of l.changes)ul.append(node("li",packets[packet].owner+": "+text));
+    d.append(ul,node("p","Read first: "+l.notes.map(k=>papers[k][0]).join("; "),"muted"));
+    const b=btn(done?"Amendment active":"Adopt amendment",()=>{
+      if(state.adopted.has(l.id)||!l.notes.every(k=>state.seen.has(k)))return;
+      state.adopted.add(l.id);
+      new Set(l.changes.map(row=>row[0])).forEach(invalidate);
+      wire(l.name+" adopted; affected reviews invalidated.");render(true);
+    });
+    b.disabled=done||!l.notes.every(k=>state.seen.has(k));d.append(b);out.append(d);
+  }
+  out.append(btn("Open research library",()=>gotoRoom("library")));
+}
+function bench(out){
+  const box=node("div"),results=node("div",undefined,"scroll");
+  box.append(node("h3","Queue bench · synthetic"));
+  function update(){
+    const {lambda,mu,c}=state.queue;
+    const table=node("table"),head=node("thead"),body=node("tbody"),tr=node("tr");
+    for(const s of ["Scenario","Utilization","Mean queue wait"]){
+      const th=node("th",s);th.scope="col";tr.append(th);
+    }
+    head.append(tr);table.append(head,body);
+    for(const [label,rate,servers] of [["Baseline",mu,c],["Service 20% slower",.8*mu,c],
+         ["Service 20% faster",1.2*mu,c],["One more server",mu,c+1]]){
+      const q=queue(lambda,rate,servers),r=node("tr"),h=node("th",label);h.scope="row";
+      r.append(h,node("td",(q.rho*100).toFixed(1)+"%"),
+        node("td",q.wait===null?"Unstable · undefined":q.wait.toFixed(2)+" min"));body.append(r);
+    }
+    results.replaceChildren(table);
+  }
+  for(const [k,label,min,max] of [["lambda","Arrivals / hour",0,100],["mu","Service rate / server",1,40],["c","Servers",1,12]]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.queue[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.queue[k];
+    i.addEventListener("input",()=>{state.queue[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(results,node("p","One pooled station. Mean modeled wait is not observed wait.","muted"));
+  out.append(box);
+}
+function boss(out){
+  const label=node("label","Packet: "),select=node("select");
+  Object.entries(packets).forEach(([k,p])=>select.append(option(p.label,k)));
+  select.value=state.packet;label.append(select);out.append(label);
+  select.addEventListener("change",()=>{state.packet=select.value;render(true)});
+  const k=state.packet,p=state.p[k],spec=packets[k],f=node("fieldset");
+  f.append(node("legend","Evidence you checked independently"));
+  const status=node("div",undefined,"result");status.setAttribute("role","status");
+  const outcome=node("select"),ol=node("label","Observed outcome: ");
+  outcome.append(option("None · preparation only",""));
+  for(const [v,t] of Object.entries(signals))if(allowed(k,v))outcome.append(option(t,v));
+  outcome.value=p.outcome;ol.append(outcome);
+  const review=btn("Bring to the boss",()=>{
+    if(p.verdict)return;
+    const gaps=missing(k,state.adopted,p.checks);
+    if(gaps.length){
+      p.verdict="blocked";
+      p.receipt=receipt(p.id,"Blocked","Required evidence checks missing. No action taken.");
+    }else if(allowed(k,p.outcome)){
+      p.verdict="attested";
+      p.receipt=receipt(p.id,"Verified","Operator attested to "+signals[p.outcome].toLowerCase()+
+        ". The app did not inspect records.");
+    }else{
+      p.verdict="ready";
+      p.receipt=receipt(p.id,"Result","Ready for human review. No external action verified.");
+    }
+    wire(spec.owner+" review: "+p.verdict+".");refresh();
+  },"primary");
+  const repeat=btn("Stage one bounded repeat",()=>{
+    if(p.dup||p.verdict!=="attested"||missing(k,state.adopted,p.checks).length)return;
+    p.dup=true;p.dupReceipt=receipt("DUP-"+p.id,"Result",
+      "One bounded repeat staged for human review. No external action taken.");
+    wire("DUP-"+p.id+" staged. No dispatch.");refresh();
+  });
+  const dl=btn("Download receipt",()=>{
+    const r=p.dupReceipt||p.receipt;
+    if(r)download("hq-receipt.json",JSON.stringify(r,null,2)+"\n","application/json");
+  });
+  function refresh(){
+    const gaps=missing(k,state.adopted,p.checks);
+    status.className="result"+(p.verdict==="blocked"?" bad":p.verdict?" good":"");
+    status.replaceChildren();
+    if(p.verdict==="blocked"){
+      const list=node("ul");gaps.forEach(([,t])=>list.append(node("li",t)));
+      status.append(node("strong","BLOCKED · missing evidence"),list);
+    }else if(p.verdict==="ready")status.textContent="READY FOR HUMAN REVIEW · "+spec.next;
+    else if(p.verdict==="attested")status.textContent=p.dupReceipt?
+      "AWAITING HUMAN GO · "+spec.scope+". Nothing sent.":
+      "OPERATOR ATTESTED · "+signals[p.outcome]+(p.dup?". Repeat already used in this tab.":".");
+    else status.textContent="NOT REVIEWED · Checked boxes are your attestations, not inspected documents.";
+    review.disabled=Boolean(p.verdict);
+    repeat.disabled=p.dup||p.verdict!=="attested"||Boolean(gaps.length);
+    dl.disabled=!(p.receipt||p.dupReceipt);
+  }
+  for(const [id,text] of required(k,state.adopted)){
+    const l=node("label",undefined,"check"),i=node("input");i.type="checkbox";i.checked=p.checks[id]===true;
+    i.addEventListener("change",()=>{p.checks[id]=i.checked;invalidate(k);refresh()});
+    l.append(i,document.createTextNode(text));f.append(l);
+  }
+  outcome.addEventListener("change",()=>{p.outcome=outcome.value;invalidate(k);refresh()});
+  const row=node("div",undefined,"row");row.append(review,repeat,dl);
+  out.append(f,ol,status,row);refresh();
+}
+function render(focus=false){
+  renderMap();
+  const k=state.room,r=rooms[k],out=$("room"),h=node("h2",r.name);
+  h.id="room-title";h.tabIndex=-1;
+  const bubble=node("p",r.talk[state.talk[k]||0],"bubble");bubble.setAttribute("aria-live","polite");
+  const row=node("div",undefined,"row");
+  row.append(btn("Talk to "+r.who,()=>{
+    state.talk[k]=((state.talk[k]||0)+1)%r.talk.length;bubble.textContent=r.talk[state.talk[k]];
+  }));
+  if(papers[k])row.append(btn("Prepare ChatGPT brief",()=>{
+    $("brief-role").value=k;makeBrief();$("brief").focus();
+  }));
+  out.replaceChildren(node("p",r.who+" · "+r.field,"kicker"),h,bubble,row);
+  if(papers[k])out.append(paper(k));
+  if(k==="court")courtyard(out);
+  if(k==="boss")boss(out);
+  if(k==="quant")bench(out);
+  if(k==="library")Object.keys(papers).forEach(id=>out.append(paper(id)));
+  const target={rec:"REC",quant:"SPR",vault:"AST",verify:"AST",sprint:"SPR"}[k];
+  if(target){const b=node("div",undefined,"row");b.append(btn("Open packet in Boss Office",()=>gotoRoom("boss",target),"primary"));out.append(b)}
+  if(focus)h.focus();
+}
+function makeBrief(){
+  const k=$("brief-role").value,r=rooms[k];
+  const assignment={
+    rec:"Build a local receivable/refund reconciliation checklist and one bracketed collection draft. Rank by bank date, actual net, confidence, and hours. Do not invent balances.",
+    quant:"Review the station-level M/M/c model. Calculate and compare 30 arrivals/h and three servers at 12/h each with service 20% slower. Separate unobserved assumptions, capacity and calibration.",
+    vault:"Design a seven-day zero-spend demand test for the staffing kit or localhost verification harness. Show proof, rights checks, price qualification and a concrete kill rule.",
+    verify:"Design a defensive test matrix for an owned localhost-only fixture: duplicate click, restart before and after intent, matching receipt, and uncertain result. Do not touch third-party systems.",
+    sprint:"Review the $1,250 five-day diagnostic packet for 2–5 sites, one station and a 90-day hourly export. Tighten the sample gate and specify acceptance and delivery tests.",
+    boss:"Adversarially review one public/demo packet. List missing evidence and give BLOCKED or READY FOR HUMAN REVIEW. Do not mark any outcome verified."
+  }[k];
+  const active=lessons.filter(l=>state.adopted.has(l.id)&&l.notes.includes(k))
+    .flatMap(l=>l.changes.map(([id,,check])=>packets[id].owner+": "+check));
+  $("brief").value=[
+    "Operations HQ / Money Online Hall — public briefing",
+    "Act as a rigorous reviewer in "+r.field+". "+assignment,
+    papers[k]?"Working method for critique: "+papers[k][1]:"",
+    ...(active.length?["Applicable peer-review checks:",...active]:[]),
+    "Return: (1) facts, assumptions and unknowns; (2) concrete artifact; (3) adversarial tests and kill rule; (4) one next action.",
+    "Use fictional or aggregate examples only. Do not request credentials, private chat links, or client records. No logins, outreach, spending, publishing, or external actions. Report unmeasured outcomes as unverified."
+  ].filter(Boolean).join("\n\n");
+  $("copy-status").textContent="Public brief prepared. Nothing has been sent.";
+}
+for(const k of [...Object.keys(papers),"boss"])
+  $("brief-role").append(option(rooms[k].who+" · "+rooms[k].name,k));
+$("make-brief").addEventListener("click",makeBrief);
+$("brief-role").addEventListener("change",makeBrief);
+$("copy").addEventListener("click",async()=>{
+  try{
+    if(!navigator.clipboard)throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText($("brief").value);
+    $("copy-status").textContent="Copied. Paste into the ChatGPT chat you choose.";
+  }catch{
+    $("brief").focus();$("brief").select();
+    $("copy-status").textContent="Automatic copy unavailable. Use your device’s Copy command on the selected brief.";
+  }
+});
+function content(id){return $(id).textContent.trimStart()}
+for(const [id,file,type] of [["audit","cash_audit.py","text/x-python"],
+  ["diagnostic","sprint_diagnostic.py","text/x-python"],["manual","operations_manual.md","text/markdown"]]){
+  $("downloads").append(btn("Download "+file,()=>{
+    download(file,content(id),type);
+    $("download-status").textContent="Download requested: "+file+".";
+  }));
+}
+$("manual-view").textContent=content("manual");
+$("motion").addEventListener("click",()=>{
+  const stop=document.body.classList.toggle("still");
+  $("motion").textContent=stop?"Resume ambience":"Pause ambience";
+  $("motion").setAttribute("aria-pressed",String(stop));
+});
+$("test").addEventListener("click",()=>{
+  const cases=[
+    ["M/M/1",()=>Math.abs(queue(5,10,1).wait-6)<1e-10],
+    ["Default case",()=>Math.abs(queue(30,12,3).wait-7.0224719101)<1e-7],
+    ["Capacity boundary",()=>queue(36,12,3).wait===null],
+    ["Service sensitivity",()=>queue(30,9.6,3).wait===null],
+    ["Zero arrivals",()=>queue(0,12,3).wait===0],
+    ["Additional capacity",()=>queue(30,12,4).wait<queue(30,12,3).wait],
+    ["Unattested evidence",()=>missing("REC",new Set(),{}).length===3],
+    ["Only strict true",()=>missing("REC",new Set(),{net:"true",authority:true,deadline:true}).length===1],
+    ["Peer amendment",()=>missing("REC",new Set(["rx"]),{net:true,authority:true,deadline:true}).length===1],
+    ["Packet isolation",()=>required("REC",new Set(["qs","vx"])).length===3],
+    ["Demand isn't cash",()=>!allowed("REC","demand")],
+    ["Receipt allowlist",()=>Object.keys(receipt("HQ-TEST","Result","Test")).join(",")==="ticket_id,stage,timestamp,sanitized_summary"],
+    ["Both embedded tools present",()=>content("audit").startsWith("#!/usr/bin/env python3")&&content("diagnostic").includes("def self_test():")]
+  ];
+  const failed=[];
+  for(const [name,test] of cases){try{if(!test())failed.push(name)}catch{failed.push(name)}}
+  const out=$("test-result");out.className="result "+(failed.length?"bad":"good");
+  out.textContent=`${cases.length-failed.length}/${cases.length} logic checks passed.`+
+    (failed.length?" Failed: "+failed.join(", "):" These are not browser end-to-end or Python execution tests.");
+  wire("Built-in logic checks completed in this tab.");
+});
+render();makeBrief();wire("Floor opened. No evidence attested and no external action taken.");
+</script>
+</body>
+</html>
