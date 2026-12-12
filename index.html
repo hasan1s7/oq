@@ -991,5 +991,424 @@ $("test").addEventListener("click",()=>{
 });
 render();makeBrief();wire("Floor opened. No evidence attested and no external action taken.");
 </script>
+  <style>
+/* Architectural skin for Operations HQ. No image, font, or network dependency. */
+:root {
+  color-scheme: light;
+  --bg: #e8ddc5;
+  --panel: #f8efdb;
+  --text: #32291f;
+  --quiet: #655746;
+  --line: #a28b68;
+  --green: #465d42;
+  --gold: #855622;
+  --red: #853827;
+  --radius: 4px;
+}
+body {
+  background: repeating-linear-gradient(
+    0deg, #e9dfc9 0 3px, #e7dcc6 3px 4px, #e9dfc9 4px 8px
+  );
+}
+header, main, footer { max-width: 1500px; }
+header { padding-top: 1.65rem; }
+h1 { letter-spacing: -.045em; font-size: clamp(2.75rem, 7vw, 5.6rem); }
+.kicker { color: #4c563c; }
+.badge {
+  border-radius: 2px;
+  background: #efe2c5;
+  color: #534630;
+}
+button, select, .link {
+  background: #f2e4c7;
+  color: #3b2e20;
+  border-color: #9f875e;
+  border-radius: 3px;
+}
+button:hover:not(:disabled), .link:hover { background: #fff3d6; }
+.primary, .primary:hover:not(:disabled) {
+  background: #465d42;
+  color: #fff8e7;
+}
+textarea { background: #fff9e9; color: #30291f; }
+.panel {
+  background: #f8efdb;
+  border-color: #ac9674;
+  box-shadow: 0 8px 22px #654b2720;
+}
+.result { background: #ede0c2; color: #32291f; }
+.bubble {
+  background: #fffae9;
+  color: #30291f;
+  border: 1px solid #b9a17a;
+  box-shadow: 2px 3px 0 #d9c7a6;
+}
+.bubble::before { border-bottom-color: #b9a17a; }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.map {
+  padding: clamp(.6rem, 2vw, 1.5rem);
+  background: #f2e6cb;
+}
+.plan-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+.plan-heading p {
+  color: #6b5134;
+  font: italic 1rem Georgia, serif;
+}
+
+/* This is one connected building, not eight padded tiles. */
+#floor {
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: 1fr 1fr 1.12fr 1.42fr;
+  grid-template-rows: minmax(175px, 1fr) 88px minmax(175px, 1fr) auto;
+  grid-template-areas:
+    "rec   quant vault court"
+    "hall  hall  hall  court"
+    "verify sprint boss court"
+    "library library library library";
+  gap: 0;
+  padding: 0;
+  border: 6px solid #64503b;
+  background: #64503b;
+  box-shadow: 0 3px 0 #bfa786, 0 8px 16px #5e461c29;
+}
+#floor [data-id=rec] { grid-area: rec; --wall: #d4c59e; }
+#floor [data-id=quant] { grid-area: quant; --wall: #c5d0b3; }
+#floor [data-id=vault] { grid-area: vault; --wall: #ddc9a3; }
+#floor [data-id=verify] { grid-area: verify; --wall: #bac9bd; }
+#floor [data-id=sprint] { grid-area: sprint; --wall: #e1c3a3; }
+#floor [data-id=boss] { grid-area: boss; --wall: #d0ae8a; }
+#floor [data-id=court] { grid-area: court; --wall: #a9b58a; }
+#floor [data-id=library] { grid-area: library; --wall: #dbc69a; }
+#floor .room {
+  grid-column: auto;
+  grid-row: auto;
+  /* grid-area above has greater specificity than these defaults. */
+  --door-edge: bottom;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  border: 3px solid #64503b;
+  border-radius: 0;
+  color: #32291f;
+  padding: .65rem;
+  display: grid;
+  grid-template-rows: minmax(50px,1fr) auto;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 15px, #523d2620 15px 16px),
+    var(--wall, #ddc9a3);
+}
+#floor .room:hover { background-color: var(--wall); filter: brightness(1.06); }
+#floor .room[aria-pressed=true] {
+  border-color: #64503b;
+  box-shadow: inset 0 0 0 4px #fff7dd;
+  z-index: 1;
+}
+#floor .room:focus-visible { z-index: 2; outline: 3px solid #412b16; outline-offset: -6px; }
+#floor .room::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 9px;
+  bottom: 0;
+  left: calc(50% - 17px);
+  background: #e2bc7d;
+  border: 1px solid #715133;
+  box-shadow: 0 1px #fbebc5 inset;
+}
+#floor :is([data-id=verify],[data-id=sprint],[data-id=boss])::after {
+  bottom: auto;
+  top: 0;
+}
+#floor [data-id=court] {
+  background:
+    radial-gradient(ellipse at 60% 30%, #e2e3a988, transparent 63%),
+    repeating-linear-gradient(35deg, transparent 0 12px, #43563814 12px 13px),
+    #a9b58a;
+  grid-template-rows: 1fr auto;
+}
+#floor [data-id=court]::after {
+  width: 9px;
+  height: 46px;
+  left: 0;
+  bottom: calc(50% - 23px);
+}
+#floor [data-id=library] {
+  min-height: 84px;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(48px,120px) minmax(0,1fr);
+  justify-items: start;
+  text-align: left;
+}
+#floor [data-id=library]::after { display: none; }
+#floor .walk {
+  grid-area: hall;
+  display: grid;
+  place-content: center;
+  border: 3px solid #64503b;
+  color: #513a26;
+  background:
+    linear-gradient(transparent 28%, #b47d58 28% 32%, #e5bd8b 32% 68%,
+      #b47d58 68% 72%, transparent 72%),
+    repeating-linear-gradient(90deg,#d6bd94 0 21px,#cbb08a 21px 23px);
+  font: 700 .76rem/1 Georgia,serif;
+  letter-spacing: .22em;
+}
+#floor .room .art { display: none; }
+#floor .room .furniture {
+  display: block;
+  width: min(100%, 152px);
+  height: 82px;
+  pointer-events: none;
+}
+#floor [data-id=court] .furniture { width: min(100%, 250px); height: 100%; max-height: 235px; }
+#floor [data-id=library] .furniture { height: 57px; }
+#floor .room .room-plate {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 0 0 .15rem;
+  padding: .28rem .45rem;
+  color: #382a1e;
+  border: 1px solid #9b7848;
+  background: #f6e5bb;
+  box-shadow: 1px 2px #61461d48;
+}
+#floor .room strong { font: 700 clamp(.9rem, 1.4vw, 1.16rem)/1.15 Georgia, serif; }
+#floor .room small { color: #5e4a35; font-size: .72rem; }
+.visitor-book {
+  display: block;
+  margin-top: 1rem;
+  border-top: 1px solid #b49b74;
+  border-bottom: 0;
+}
+.visitor-book input {
+  background: #fff9e8;
+  color: #30291f;
+  width: min(100%, 16rem);
+  padding: .45rem .65rem;
+  border: 1px solid #9f875e;
+  border-radius: 2px;
+  font: inherit;
+}
+.visitor-book form { margin-top: .6rem; }
+.visitor-book form label { display: grid; gap: .22rem; }
+#floor-visitor-status { margin-top: .5rem; }
+
+@media (max-width: 720px) {
+  #floor {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(116px,1fr) 51px minmax(116px,1fr) 137px 86px;
+    grid-template-areas:
+      "rec    quant   vault"
+      "hall   hall    hall"
+      "verify sprint  boss"
+      "court  court   court"
+      "library library library";
+  }
+  #floor .room { padding: .35rem .22rem; }
+  #floor .room .furniture { height: 49px; }
+  #floor [data-id=court] .furniture { height: 74px; }
+  #floor [data-id=court]::after { display: none; }
+  #floor .room strong { font-size: .84rem; }
+  #floor .room small { display: none; }
+}
+</style>
+
+<!-- Original inline artwork. The room buttons remain real HTML controls. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
+     aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <symbol id="hq-art-desk" viewBox="0 0 160 100">
+      <ellipse cx="81" cy="57" rx="64" ry="35" fill="#925d48" opacity=".35"/>
+      <circle cx="82" cy="23" r="13" fill="#495d43" stroke="#553c2a" stroke-width="3"/>
+      <rect x="27" y="36" width="108" height="37" rx="3" fill="#97623c" stroke="#553c2a" stroke-width="3"/>
+      <path d="M33 69h96M38 72v8m85-8v8" stroke="#553c2a" stroke-width="3"/>
+      <path d="M57 44h38v19H57z" fill="#f5e6bd" stroke="#776245"/>
+      <path d="M62 49h26m-26 5h22m-22 5h18" stroke="#967e62"/>
+      <circle cx="117" cy="51" r="8" fill="#d2b16a" stroke="#6d5138" stroke-width="2"/>
+    </symbol>
+    <symbol id="hq-art-board" viewBox="0 0 160 100">
+      <use href="#hq-art-desk" width="160" height="100"/>
+      <rect x="104" y="13" width="36" height="27" rx="2" fill="#52694e" stroke="#503e2a" stroke-width="3"/>
+      <path d="M111 33l8-12 6 7 8-7m-22 1v13h22" fill="none" stroke="#f0edc8" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="hq-art-files" viewBox="0 0 160 100">
+      <rect x="17" y="19" width="126" height="66" rx="3" fill="#786047" stroke="#514031" stroke-width="3"/>
+      <rect x="28" y="29" width="45" height="18" rx="2" fill="#a88356"/>
+      <rect x="87" y="29" width="45" height="18" rx="2" fill="#a88356"/>
+      <rect x="28" y="53" width="45" height="18" rx="2" fill="#a88356"/>
+      <rect x="87" y="53" width="45" height="18" rx="2" fill="#a88356"/>
+      <path d="M45 38h11m48 0h11M45 62h11m48 0h11" stroke="#f3dca0" stroke-width="3"/>
+    </symbol>
+    <symbol id="hq-art-lab" viewBox="0 0 160 100">
+      <use href="#hq-art-desk" width="160" height="100"/>
+      <path d="M40 44h35v19H40z" fill="#385048" stroke="#28372d" stroke-width="2"/>
+      <path d="M45 54h5l4-4 4 7 4-5h8" fill="none" stroke="#f3dfa2" stroke-width="1.5"/>
+      <path d="M52 65h12" stroke="#332a20" stroke-width="3"/>
+    </symbol>
+    <symbol id="hq-art-table" viewBox="0 0 160 100">
+      <ellipse cx="80" cy="52" rx="66" ry="39" fill="#a85e43" opacity=".28"/>
+      <g fill="#667352" stroke="#583e2b" stroke-width="2">
+        <rect x="18" y="41" width="17" height="25" rx="3"/>
+        <rect x="125" y="41" width="17" height="25" rx="3"/>
+        <rect x="68" y="12" width="24" height="15" rx="3"/>
+        <rect x="68" y="78" width="24" height="15" rx="3"/>
+      </g>
+      <ellipse cx="80" cy="52" rx="50" ry="28" fill="#a77548" stroke="#583e2b" stroke-width="3"/>
+      <path d="M61 41h39v24H61z" fill="#f2e4b7" stroke="#765c3c"/>
+      <path d="M66 48h28m-28 5h22m-22 5h28" stroke="#9b815d"/>
+    </symbol>
+    <symbol id="hq-art-boss" viewBox="0 0 160 100">
+      <ellipse cx="79" cy="55" rx="66" ry="34" fill="#89463c" opacity=".65"/>
+      <use href="#hq-art-desk" width="160" height="100"/>
+      <path d="M31 44h16v22H31z" fill="#583b32" stroke="#392a21"/>
+      <path d="M37 49h6" stroke="#ddbc73" stroke-width="2"/>
+    </symbol>
+    <symbol id="hq-art-library" viewBox="0 0 160 100">
+      <rect x="10" y="17" width="140" height="68" rx="3" fill="#816044" stroke="#4f3a2a" stroke-width="4"/>
+      <path d="M14 49h132m-132 30h132" stroke="#523a2c" stroke-width="4"/>
+      <path d="M25 27v18m11-22v22m13-13v13m13-20v20m17-15v15m11-22v22m15-14v14m11-20v20m15-17v17M23 59v16m15-18v18m13-14v14m17-20v20m12-16v16m16-20v20m13-16v16m17-18v18" stroke="#efce8c" stroke-width="6"/>
+    </symbol>
+    <symbol id="hq-art-court" viewBox="0 0 200 185">
+      <path d="M16 155Q91 152 100 105T175 29" fill="none" stroke="#746444" stroke-width="26" opacity=".45"/>
+      <path d="M16 155Q91 152 100 105T175 29" fill="none" stroke="#dcc796" stroke-width="20"/>
+      <g stroke="#4e6040" stroke-width="2">
+        <path d="M47 75v29m102 9v34" stroke="#73563b" stroke-width="7"/>
+        <circle cx="48" cy="56" r="31" fill="#657c4d"/>
+        <circle cx="36" cy="48" r="15" fill="#85965d"/>
+        <circle cx="151" cy="105" r="27" fill="#738a52"/>
+        <circle cx="140" cy="97" r="12" fill="#8fa46a"/>
+      </g>
+      <path d="M37 127h50v9H37z" fill="#9a6338" stroke="#62432e" stroke-width="2"/>
+      <path d="M42 136v5m41-5v5" stroke="#62432e" stroke-width="3"/>
+      <path d="M50 129q1-10 12-8l3-6 4 4 5-3v9q-3 6-13 5h-8q-7 3-10-1" fill="#674836" stroke="#453222" stroke-width="1.5"/>
+      <path d="M104 50q5-5 10 0 5-5 10 0m-6-12q4-4 8 0 4-4 8 0" fill="none" stroke="#4e6040" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+(() => {
+  "use strict";
+
+  const map = document.querySelector(".map");
+  const floor = document.getElementById("floor");
+  const title = document.getElementById("floor-title");
+  if (!map || !floor || !title) return;
+
+  const make = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const head = make("div", undefined, "plan-heading");
+  title.before(head);
+  head.append(title, make("p", "Ground floor · enter through any door"));
+  title.textContent = "The Hall";
+
+  const furniture = {
+    rec:"desk", quant:"board", vault:"files", verify:"lab",
+    sprint:"table", boss:"boss", court:"court", library:"library"
+  };
+  const NS = "http://www.w3.org/2000/svg";
+
+  function dressFloor() {
+    const hall = floor.querySelector(".walk");
+    if (hall) hall.textContent = "THE MAIN HALL";
+    for (const door of floor.querySelectorAll("button.room")) {
+      const kind = furniture[door.dataset.id];
+      if (!kind || door.querySelector(".furniture")) continue;
+      const art = document.createElementNS(NS, "svg");
+      art.setAttribute("class", "furniture");
+      art.setAttribute("aria-hidden", "true");
+      art.setAttribute("focusable", "false");
+      art.setAttribute("viewBox", kind === "court" ? "0 0 200 185" : "0 0 160 100");
+      const use = document.createElementNS(NS, "use");
+      use.setAttribute("href", "#hq-art-" + kind);
+      use.setAttribute("width", kind === "court" ? "200" : "160");
+      use.setAttribute("height", kind === "court" ? "185" : "100");
+      art.append(use);
+      door.prepend(art);
+      const plate = door.querySelector("strong")?.parentElement;
+      if (plate && plate !== door) plate.classList.add("room-plate");
+    }
+  }
+
+  dressFloor();
+  // The original UI rebuilds room buttons on navigation. Restore artwork
+  // without replacing their click handlers, names, or keyboard behavior.
+  new MutationObserver(records => {
+    if (records.some(r => r.type === "childList" && r.target === floor)) dressFloor();
+  }).observe(floor, {childList:true});
+
+  const book = make("details", undefined, "visitor-book");
+  const summary = make("summary", "Reception · ChatGPT visitor pass");
+  const info = make("p",
+    "Optional public demo phrase. It only changes the reception badge in this tab. " +
+    "It does not connect an account or unlock permissions. Do not enter a real password."
+  );
+  const form = make("form", undefined, "row");
+  form.autocomplete = "off";
+  const label = make("label", "Public visitor phrase");
+  const input = make("input");
+  input.type = "password";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.maxLength = 48;
+  input.required = true;
+  label.append(input);
+
+  const checkIn = make("button", "Sign the visitor book", "primary");
+  checkIn.type = "submit";
+  const checkOut = make("button", "Clear visitor badge");
+  checkOut.type = "button";
+  checkOut.disabled = true;
+  const badge = make("span", "Demo visitor checked in", "badge");
+  badge.hidden = true;
+  const status = make("p", "", "muted");
+  status.id = "floor-visitor-status";
+  status.setAttribute("role", "status");
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const matches = input.value === "meowmeowitsmechatgpt";
+    input.value = "";
+    if (!matches) {
+      status.textContent =
+        "Phrase not recognized. The floor and its public controls are still available.";
+      return;
+    }
+    badge.hidden = false;
+    checkOut.disabled = false;
+    status.textContent =
+      "Welcome. Choose any room, read its research, or use its public tools. " +
+      "Use only fictional evidence in this demo. No account was connected.";
+  });
+
+  checkOut.addEventListener("click", () => {
+    input.value = "";
+    badge.hidden = true;
+    checkOut.disabled = true;
+    status.textContent = "Visitor badge cleared. No ticket or receipt changed.";
+    input.focus();
+  });
+
+  form.append(label, checkIn, checkOut);
+  book.append(summary, info, form, badge, status);
+  map.append(book);
+})();
+</script>
 </body>
 </html>
