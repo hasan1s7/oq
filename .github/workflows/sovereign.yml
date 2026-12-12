@@ -3,9 +3,9 @@ name: Sovereign Python Engine & Pages Sync
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # Lets you click "Run workflow" from the Actions tab anytime!
+  workflow_dispatch:
   schedule:
-    - cron: '0 */6 * * *' # Runs your Right-Hand & Agent Evolution every 6 hours automatically!
+    - cron: '0 */6 * * *'
 
 permissions:
   contents: write
@@ -26,14 +26,30 @@ jobs:
         run: |
           python3 verify_invariants.py --seed 42 --steps 250
 
-      - name: 4. Seed Hasan CV Monument + Mossad Ops & Run LSD Evolution
+      - name: 4. Seed Monument Ledger, Evolve Agent Genome & Run LSD Dream Loop
         run: |
-          python3 hasan_hall.py seed --ledger decision_ledger.jsonl
-          python3 citadel_hall.py seed --ledger decision_ledger.jsonl
-          python3 agent_evolution.py evolve --ledger decision_ledger.jsonl --genome agent_genome.json --as-of 2026-12-12
-          python3 agent_evolution.py dream --genome agent_genome.json > lsd_dream_report.json
-          python3 cortex.py synthesize --ledger decision_ledger.jsonl --out policy.json
-          python3 decision_office.py verify --ledger decision_ledger.jsonl
+          python3 -c '
+          import json
+          from pathlib import Path
+          import decision_office as do
+          import hasan_hall, citadel_hall, agent_evolution, cortex
+
+          ledger = Path("decision_ledger.jsonl")
+          genome_path = Path("agent_genome.json")
+
+          hasan_hall.seed_hasan_monument_ledger(ledger)
+          citadel_hall.seed_citadel_operations(ledger)
+
+          genome = agent_evolution.evolve_agent_parameters(ledger, genome_path, as_of_date="2026-12-12")
+          dream = agent_evolution.run_lsd_dream_simulation(genome, seed=1943, dream_epochs=5)
+          Path("lsd_dream_report.json").write_text(json.dumps(dream, indent=2) + "\n", encoding="utf-8")
+
+          pol = cortex.synthesize_policy(ledger, genome_path=genome_path)
+          Path("policy.json").write_text(json.dumps(pol, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+          count = do.verify_chain(ledger)
+          print(f"SUCCESS: Verified {count} hash-chained records in decision_ledger.jsonl")
+          '
 
       - name: 5. Commit Updated Ledger, Genome & Policy Back to Repo
         run: |
