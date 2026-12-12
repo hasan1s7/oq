@@ -1,0 +1,44 @@
+name: Sovereign Python Engine & Pages Sync
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Lets you click "Run workflow" from the Actions tab anytime!
+  schedule:
+    - cron: '0 */6 * * *' # Runs your Right-Hand & Agent Evolution every 6 hours automatically!
+
+permissions:
+  contents: write
+
+jobs:
+  run-sovereign-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: 2. Set up Python 3.12 (Standard Library Only)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 3. Verify All 12 Modules & Run 250-Step Shadow Oracle Fuzzer
+        run: |
+          python3 verify_invariants.py --seed 42 --steps 250
+
+      - name: 4. Seed Hasan CV Monument + Mossad Ops & Run LSD Evolution
+        run: |
+          python3 hasan_hall.py seed --ledger decision_ledger.jsonl
+          python3 citadel_hall.py seed --ledger decision_ledger.jsonl
+          python3 agent_evolution.py evolve --ledger decision_ledger.jsonl --genome agent_genome.json --as-of 2026-12-12
+          python3 agent_evolution.py dream --genome agent_genome.json > lsd_dream_report.json
+          python3 cortex.py synthesize --ledger decision_ledger.jsonl --out policy.json
+          python3 decision_office.py verify --ledger decision_ledger.jsonl
+
+      - name: 5. Commit Updated Ledger, Genome & Policy Back to Repo
+        run: |
+          git config user.name "Right-Hand-Chimera-Bot"
+          git config user.email "right-hand@hasan-laith.sovereign"
+          git add decision_ledger.jsonl* agent_genome.json policy.json lsd_dream_report.json
+          git diff --staged --quiet || git commit -m "⚡ Auto-evolve Sovereign Ledger & Agent Genome [skip ci]"
+          git push
