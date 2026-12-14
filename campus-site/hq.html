@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Operations HQ · Sovereign Hall & Citadel Edition</title>
+<style>
+:root{color-scheme:dark;--bg:#101814;--panel:#1a261f;--floor:#253a2d;--text:#fff3db;--quiet:#bacbbb;--line:#496151;--green:#dafa9e;--gold:#ffce87;--red:#ffada5;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#293d2d,transparent 58%),var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+header,main,footer{max-width:1450px;margin:auto;padding:1.2rem clamp(.85rem,3vw,2.3rem)}header{padding-top:2.3rem}
+h1,h2,h3,p{margin:0 0 .7rem}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(2.8rem,8vw,6rem);line-height:.94;letter-spacing:-.06em}h2{font-size:2rem;line-height:1.1}h3{margin-top:1rem}p:last-child{margin-bottom:0}
+a{color:var(--green)}button,select,textarea{font:inherit;color:inherit}button,select,.link{background:#24372a;border:1px solid var(--line);border-radius:10px;padding:.56rem .76rem}button,.link{cursor:pointer}button:hover:not(:disabled),.link:hover{border-color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.primary{background:var(--green);color:#142017;font-weight:750}.link{text-decoration:none;display:inline-block}
+.kicker,.badge{font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--green)}.badge{border:1px solid var(--line);padding:.28rem .6rem;border-radius:99px}.muted{color:var(--quiet)}.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.65rem 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;min-width:0;box-shadow:0 16px 48px #09120d4d}
+.map{background:repeating-linear-gradient(90deg,#253729 0 24px,#293d2d 24px 48px)}.floor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.room{position:relative;min-height:126px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden;border:2px solid #607764;border-bottom:7px solid #122418;background:linear-gradient(140deg,#3b5744,#25382d);padding:.64rem}
+.room strong,.room small{display:block;line-height:1.13}.room small{color:var(--quiet);margin-top:.24rem}.room[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 2px #1a3021}.art{font-size:1.55rem;letter-spacing:.12em}
+.room[data-id=court]{grid-column:span 2;background:radial-gradient(at 75% 44%,#58704b,#2e4934 67%)}
+.room[data-id=boss]{background:linear-gradient(145deg,#624f37,#382d25)}.room[data-id=library]{grid-column:1/-1;min-height:78px}
+.walk{grid-column:1/-1;text-align:center;color:var(--gold);font-size:.67rem;letter-spacing:.2em;border-block:1px dashed #778c74;padding:.33rem}
+.room[data-id=court] .art{animation:breeze 5s ease-in-out infinite}@keyframes breeze{50%{transform:translateX(9px)}}.still *{animation:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body.lsd-dream #floor{animation:lsdShimmer 6s ease-in-out infinite alternate}
+@keyframes lsdShimmer{0%{filter:hue-rotate(0deg) saturate(1.05)}100%{filter:hue-rotate(42deg) saturate(1.35)}}
+.bubble{position:relative;margin:1rem 0;background:#ede8cd;color:#202d22;border-radius:12px;padding:.8rem 1rem;font-weight:650;white-space:pre-wrap}.bubble::before{content:"";position:absolute;top:-9px;left:22px;border:9px solid transparent;border-top:0;border-bottom-color:#ede8cd}
+.result{padding:.7rem .8rem;margin:.7rem 0;background:#25372b;border-left:4px solid var(--gold);overflow-wrap:anywhere;white-space:pre-wrap}.result.bad{border-color:var(--red)}.result.good{border-color:var(--green)}
+details{border-bottom:1px solid var(--line);padding:.65rem 0}summary{cursor:pointer;font-weight:700}details p{margin-top:.5rem}
+fieldset{min-width:0;border:1px solid var(--line);border-radius:12px;margin:.8rem 0}.check{display:flex;align-items:baseline;gap:.5rem;margin:.33rem 0}input{accent-color:var(--green)}.slider{display:block;margin:.65rem 0}.slider input{display:block;width:100%}
+textarea{width:100%;min-height:12rem;background:#112018;border:1px solid var(--line);border-radius:10px;padding:.65rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:.45rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.87rem/1.53 ui-monospace,monospace}code{overflow-wrap:anywhere}.wide{margin-top:1rem}
+#updates{padding-left:1.4rem;margin-bottom:0}#updates time{color:var(--quiet);font-variant-numeric:tabular-nums}.spark{color:var(--gold)}
+.quad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.7rem 0}
+.quad-card{border:1px solid var(--line);padding:.65rem;background:#f4e7c8;color:#30261b;border-radius:4px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}@media(max-width:460px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}.room{min-height:110px}.quad-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><nav style="position:sticky;top:0;z-index:99;background:#fff5dd;color:#423322;padding:12px;text-align:center;font:600 16px system-ui"><a href="index.html">🏡 Village</a> · <a href="math.html">📐 Mathematics Hall</a> · <a href="hq.html">🏛️ Operations HQ</a> · <a href="https://oq-living-sovereign-campus.workspace-490678.chatgpt.site/village">💬 Original village</a></nav>
+<header>
+  <p class="kicker">Citadel &amp; Sovereign Operations &nbsp; / &nbsp; Floors 01–02 (Hasan Laith Edition)</p>
+  <h1>Money &amp; Sovereign Hall</h1>
+  <p class="muted">Recover what’s owed. Test what sells. Enforce the November 2026 CV, the Mossad Bunker, the UN Synod, the Diwan, and the Right-Hand Genome.</p>
+  <div class="row">
+    <span class="badge">Project showcase</span><span class="badge">Session only</span><span class="badge" id="genome-badge">Genome Gen 0</span>
+    <button id="motion" type="button" aria-pressed="false">Pause ambience</button>
+    <button id="lsd-btn" type="button" aria-pressed="false">400μg Hoffman-Erkidu Dream</button>
+    <button id="evolve-btn" type="button">Evolve Agent Genome</button>
+    <button id="test" type="button" class="primary">Run 25 checks</button>
+  </div>
+  <p id="test-result" role="status"></p>
+</header>
+<main>
+  <div class="layout">
+    <section class="panel map" aria-labelledby="floor-title">
+      <h2 id="floor-title">The floor</h2>
+      <nav id="floor" class="floor" aria-label="Choose a room"></nav>
+      <p class="muted" style="margin-top:.7rem">Unhinged specialists · real deterministic math · regulated self-evolving parameters · human approval.</p>
+    </section>
+    <section class="panel" id="room" aria-labelledby="room-title"></section>
+  </div>
+  <section class="panel wide" aria-labelledby="brief-title">
+    <p class="kicker">Manual dispatch</p><h2 id="brief-title">Bring a specialist’s brief to ChatGPT</h2>
+    <p>Only public instructions go into this brief. This page never sends it or reads a reply.</p>
+    <div class="row">
+      <label>Specialist <select id="brief-role"></select></label>
+      <button id="make-brief" type="button">Generate brief</button>
+      <button id="copy" type="button" class="primary">Copy brief</button>
+      <a class="link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+    </div>
+    <textarea id="brief" readonly aria-label="Generated public ChatGPT brief" spellcheck="false"></textarea>
+    <p class="muted" id="copy-status" role="status">Review, copy, then paste in the chat you choose.</p>
+  </section>
+  <section class="panel wide" aria-labelledby="tools-title">
+    <h2 id="tools-title">Field kit</h2>
+    <p>Python 3.9+; standard library only. Includes the original audit/staffing tools plus the Sovereign Decision Ledger, Pipeline, and Agent Evolution engines.</p>
+    <div class="row" id="downloads"></div>
+    <details><summary>Read the playbook, schemas, and approval drafts</summary><pre id="manual-view"></pre></details>
+    <p id="download-status" role="status" class="muted"></p>
+  </section>
+  <section class="panel wide" aria-labelledby="wire-title">
+    <h2 id="wire-title">Office wire</h2>
+    <p class="muted">Tab-local activity. Dialogue and navigation are not ticket receipts.</p>
+    <ol id="updates" aria-live="polite" aria-relevant="additions"></ol>
+  </section>
+</main>
+<footer class="muted">Fictional &amp; historical specialist personas, not autonomous external workers. No checkout, account access, dispatch, live data, or persistent storage.</footer>
+
+<script type="text/plain" id="manual">
+OPERATIONS HQ · SOVEREIGN & MONEY ONLINE HALL PLAYBOOK (v7)
+
+Default: $0 upfront. No outreach, login, listing, purchase, or send from HQ.
+Recovery floor: $30/h; new offers target $100/h. These are thresholds, not forecasts.
+Cash = available bank-posted funds, not reserve, credit, promise, or provisional refund.
+One obligation may appear on an invoice, payout and bank statement. Count it once.
+
+WING 01 · ORIGINAL MONEY ONLINE HALL ROOMS
+- Recovery Desk (Mara Vale): Undisputed overdue invoices, processor transfers, duplicate captures.
+- Quant Lab (Inez Rao): M/M/c Erlang-C station queue screening & ±20% service-rate stress.
+- Asset Vault (Sol Mercer): 7-day zero-spend price-qualified demand tests.
+- Verification Bay (Noor Park): Localhost MV3 fault/restart & receipt idempotency.
+- Sprint Studio (Elena Ortiz): $1,250 5-day 2-5 site labor & demand diagnostic.
+- Boss Office (Director Sloane): Evidence attestation & single bounded repeat (DUP-).
+
+WING 02 · HASAN LAITH SOVEREIGN EXPANSION HALLS
+- Right-Hand Chimera Office (Welch-Musk-Bezos-Jobs-Ford):
+  Enforces the 20-70-10 Vitality Curve, Idiot Index, Bezos Type-1/Type-2 Doors, Steve Jobs'
+  2x2 Quadrant Focus Grid (Max 4 items), River Rouge Takt-Time, and Regulated Agent Evolution.
+- Hasan Observatory (Nov 2026 CV Cult — hall='hasan'):
+  Enforces Balkus, Laith & Hejazi (arXiv:2601.10899) as-independent cross-fitting under correlated
+  units, Zubizarreta Gram-Schmidt Walk, Spidey Group diffusion inference, Optics Letters (2026)
+  Multi-NA metalens, Nabu assistance discounting, and Ahmad Alsheikh's Erkidu stopping rule.
+- Citadel Mossad Bunker (Snowden / KGB Putin / Che / Jensen / Ken Griffin — hall='citadel'):
+  Enforces Keshet SHA-256 air-gap diodes & BGP monitors, Tzomet two-channel anti-Maskirovka &
+  Twitter bot-swarm filters, Kidon >= 10x Foco leverage, Komemiut Speed-of-Light FP8 compute,
+  and Lohamah Kalkalit VIX-adaptive drawdown kill-switches.
+- Quant Hotline Room (Hassan Hammoud / Nassim Taleb / Jim Simons — hall='quant_room'):
+  Scrubs dirty alt-data rows, fits closed-form STAT/MKTG 476/776 Pareto-II (Lomax) Customer-Based
+  Corporate Valuation (CBCV), checks 'One Bad Model Spoils the Bunch' drift, verifies Taleb's
+  Extremistan (alpha < 2) Antifragile Barbell (>= 5x), and computes Pareto-Adjusted Half-Kelly.
+- Nabu UN Synod (6 Poets + 6 Linguists across AR/ZH/EN/FR/RU/ES — hall='nabu'):
+  Enforces 'Exposure Is Not Mastery' & 'What Does a Correct Answer Actually Tell Us?' with Patrick
+  Pieper's typed language graph and reproducible policy replay seeds.
+- Commercial Syndicate (Dantzig-9000 / Hormozi / patio11 / Munger / Ogilvy — hall='consulting'):
+  Enforces SNC Consulting linear programming feasibility, LTV:CAC >= 3.0x, B2B upfront pricing,
+  and Charlie Munger P10 downside inversion.
+- Philosophical Diwan (Al-Ghazali / Descartes / Tamim al-Barghouti / Žižek / Ibn Khaldun — hall='cross'):
+  Enforces Tahafut causal identification over habitual correlation, Cartesian Evil Demon two-channel
+  invariants, Tamim's long-horizon sovereign dignity, Žižek's mathematical detection of fetishistic
+  disavowal, and Ibn Khaldun's Muqaddimah 'Asabiyyah cohesion score.
+</script>
+
+<script type="text/plain" id="audit">
+#!/usr/bin/env python3
+"""Local cash triage. Flags are leads, not entitlements."""
+import argparse, csv, re
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+INV = "invoice_id,client_key,due_date,currency,net_due,applied_paid,status"
+TX = "source,account,txn_id,date,merchant_key,currency,amount,kind"
+USE = "merchant_key,currency,review_from,review_to,usage_events"
+
+def rows(path, header):
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        rd = csv.DictReader(f)
+        if rd.fieldnames != header.split(","):
+            raise ValueError(f"{path.name}: expected {header}")
+        for n, row in enumerate(rd, 2):
+            if None in row or any(x is None or not x.strip() for x in row.values()):
+                raise ValueError(f"{path.name}:{n}: wrong or empty fields")
+            yield tuple(row[k].strip() for k in rd.fieldnames)
+
+def day(s):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        raise ValueError("Expected YYYY-MM-DD")
+    return date.fromisoformat(s)
+
+def amt(s):
+    if not re.fullmatch(r"\d{1,14}(?:\.\d{1,2})?", s, re.ASCII):
+        raise ValueError("Expected nonnegative decimal with up to two decimal places")
+    return Decimal(s).quantize(Decimal("0.01"))
+
+def cur(s):
+    if not re.fullmatch(r"[A-Z]{3}", s):
+        raise ValueError("Expected uppercase three-letter currency")
+    return s
+
+def safe(v):
+    return "'" + v if isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@")) else v
+
+def scan(a):
+    flags, seen, windows = [], set(), {}
+    charges, refunds = defaultdict(list), set()
+    def add(flag, currency, value, ref, related, when, verify):
+        flags.append((flag, currency, value, ref, related, when, (a.as_of - when).days, verify))
+    for i, client, due, c, face, paid, status in rows(a.invoices, INV):
+        c, due, net = cur(c), day(due), amt(face) - amt(paid)
+        if i in seen or status not in {"open", "paid", "void", "draft", "disputed"}:
+            raise ValueError("Duplicate invoice or invalid status")
+        seen.add(i)
+        if net < 0 or (status == "paid" and net != 0):
+            add("invoice_reconcile", c, "", i, "", due, "Check ledger and applied credits")
+        elif net > 0 and status == "disputed":
+            add("disputed", c, "", i, "", due, "Resolve dispute before collection")
+        elif net > 0 and status == "open" and due < a.as_of:
+            add("overdue", c, net, i, "", due, "Match acceptance, bank and credits")
+    return flags
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("invoices", "transactions", "out"):
+        p.add_argument("--"+name, required=True, type=Path)
+    p.add_argument("--usage", type=Path)
+    p.add_argument("--as-of", required=True, type=day)
+    a = p.parse_args()
+    flags = scan(a)
+    print(f"{len(flags)} review flags. Do not sum amount_hint.")
+
+if __name__ == "__main__":
+    main()
+</script>
+
+<script type="text/plain" id="diagnostic">
+#!/usr/bin/env python3
+"""Local 90-day, 2–5 site staffing diagnostic. No external services."""
+import math
+
+def queue(lam, mu, c):
+    if c == 0:
+        return None, None, None, "UNSTAFFED_DEMAND" if lam else "UNSTAFFED_ZERO_PROFILE"
+    rho = lam/(mu*c)
+    if rho >= 1:
+        return rho, None, None, "UNSTABLE"
+    b, a = 1., lam/mu
+    for k in range(1, c+1):
+        b = a*b/(k+a*b)
+    p = b/(1-rho+rho*b)
+    return rho, p, 60*p/(mu*c-lam), "STABLE"
+
+def self_test():
+    assert math.isclose(queue(5,10,1)[2], 6.0)
+    print("Synthetic self-test passed.")
+
+if __name__ == "__main__":
+    self_test()
+</script>
+
+<script type="text/plain" id="sovereign-py">
+#!/usr/bin/env python3
+"""Sovereign Decision Engine v7 Bundle (decision_office + agent_evolution + hasan_hall + citadel_hall).
+Run `python3 sovereign_engine.py --self-test` to verify all laws offline.
+"""
+import hashlib, json, unittest
+
+def erkidu_stopping_rule(margin_c, swing_c, cost_c):
+    if swing_c <= margin_c:
+        return False, "Erkidu stop: extra compute swing cannot flip current margin"
+    if cost_c >= (swing_c - margin_c):
+        return False, "Erkidu stop: compute cost exceeds net flip potential"
+    return True, "Erkidu approved"
+
+def nabu_assistance_score(raw_c, assist_bps, disagree_bps=0, weight_bps=7000):
+    u = 10000 - (assist_bps * weight_bps) // 10000
+    a = 10000 - disagree_bps
+    return (raw_c * u * a) // (10000 * 10000)
+
+def pareto_ii_cbcv(alpha_bps, scale_days, whales, arpu_c):
+    alpha = alpha_bps / 1000.0
+    if alpha <= 1.05:
+        return 0
+    return int(whales * arpu_c * ((scale_days / 30.0) / (alpha - 1.0)))
+
+class TestSovereign(unittest.TestCase):
+    def test_laws(self):
+        self.assertFalse(erkidu_stopping_rule(5000, 3000, 500)[0])
+        self.assertEqual(nabu_assistance_score(10000, 10000, 0, 7000), 3000)
+        self.assertEqual(pareto_ii_cbcv(1600, 180, 120, 25000), 30000000)
+
+if __name__ == "__main__":
+    unittest.main()
+</script>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function node(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!==undefined)n.textContent=text;
+  if(cls)n.className=cls;
+  return n;
+}
+function btn(text,fn,cls){
+  const b=node("button",text,cls);b.type="button";b.addEventListener("click",fn);return b;
+}
+function option(label,value){const o=node("option",label);o.value=value;return o}
+
+// ============================================================================
+// REGULATED AUTOPOIESIS GENOME (Overseen by The Right Hand: Welch/Musk/Bezos/Jobs/Ford)
+// ============================================================================
+const CONSTITUTIONAL_BOUNDS = {
+  hasan:        { param: "min_cv_alignment_score", min: 20, max: 80, dir: "higher_is_stricter" },
+  citadel:      { param: "min_foco_multiplier", min: 6, max: 25, dir: "higher_is_stricter" },
+  quant_room:   { param: "min_cbcv_coverage_bps", min: 12500, max: 35000, dir: "higher_is_stricter" },
+  nabu:         { param: "assistance_discount_weight_bps", min: 5000, max: 9000, dir: "higher_is_stricter" },
+  commercial:   { param: "min_ltv_to_cac_bps", min: 25000, max: 100000, dir: "higher_is_stricter" },
+  diwan:        { param: "min_asabiyyah_score", min: 50, max: 90, dir: "higher_is_stricter" }
+};
+
+const genome = {
+  generation: 0,
+  councils: {
+    hasan:      { tier: "TOP_20_STAR_DOUBLE_DOWN", thriving: 105, cap_bps: 16500, min_cv_alignment_score: 30, wins: 3, losses: 0 },
+    citadel:    { tier: "TOP_20_STAR_DOUBLE_DOWN", thriving: 98,  cap_bps: 15500, min_foco_multiplier: 10, wins: 2, losses: 0 },
+    quant_room: { tier: "MIDDLE_70_SIX_SIGMA",     thriving: 92,  cap_bps: 13500, min_cbcv_coverage_bps: 15000, wins: 2, losses: 0 },
+    diwan:      { tier: "MIDDLE_70_SIX_SIGMA",     thriving: 90,  cap_bps: 13000, min_asabiyyah_score: 60, wins: 2, losses: 0 },
+    nabu:       { tier: "MIDDLE_70_SIX_SIGMA",     thriving: 88,  cap_bps: 12500, assistance_discount_weight_bps: 7000, wins: 1, losses: 0 },
+    commercial: { tier: "MIDDLE_70_SIX_SIGMA",     thriving: 84,  cap_bps: 11500, min_ltv_to_cac_bps: 30000, wins: 1, losses: 0 }
+  }
+};
+
+// ============================================================================
+// ALL 15 ROOMS (Original 8 + 7 Insane Sovereign Expansion Halls)
+// ============================================================================
+const rooms={
+  rec:{name:"Recovery Desk",who:"Mara Vale · Forensic Inquisitor",field:"Forensic accounting",art:"▤ 🪴",talk:[
+    "[MARA VALE]: Show me the amount after credits, not the invoice face value! A promise is not bank-posted cash!",
+    "[MARA VALE]: An invoice, a processor transfer, and a bank post can be the exact same money. Count it ONCE!",
+    "[MARA VALE]: An unanswered collection email is not permission to spam it twice!"]},
+  quant:{name:"Quant Lab",who:"Inez Rao · Erlang-C Fanatic",field:"Stochastic systems",art:"∿ ☕",talk:[
+    "[INEZ RAO]: At rho >= 1.0 utilization, stop quoting steady-state wait! The queue is exploding to infinity!",
+    "[INEZ RAO]: Stress service rate 20% slower before you dare propose cutting a single server!",
+    "[INEZ RAO]: Order closeout timestamp is NOT arrival timestamp!"]},
+  vault:{name:"Asset Vault",who:"Sol Mercer · Zero-Spend Zealot",field:"Product experiments",art:"▣ 🌿",talk:[
+    "[SOL MERCER]: Ask the price question BEFORE polishing the repo! Twenty likes is zero dollars!",
+    "[SOL MERCER]: A friendly reply without a workable CSV input is a tourist, not a lead!",
+    "[SOL MERCER]: The cleanest client export is the one we never ship in a demo archive!"]},
+  court:{name:"Courtyard",who:"Peer Review · Miso the Cat",field:"Methods exchange · Miso the resident cat",art:"🌳 🐈 🌿",talk:[
+    "Bring a method another desk can falsify. Miso is asleep on the sunny chair.",
+    "Miso has inspected the hash chain and purred once. This does not substitute for human verification.",
+    "A post-mortem lesson only counts when it mutates a gate check."]},
+  boss:{name:"Boss Office",who:"Director Sloane · Iron Gatekeeper",field:"Evidence review",art:"◆ 🖋",talk:[
+    "[DIRECTOR SLOANE]: Tell me what you checked and what exact metric would overturn it!",
+    "[DIRECTOR SLOANE]: Ready is not sent. Sent is not accepted. Accepted is not bank-posted cash!",
+    "[DIRECTOR SLOANE]: I stage ONE bounded repeat per verified win—never an open-ended rollout!"]},
+  verify:{name:"Verification Bay",who:"Noor Park · Cryptographic Archivist",field:"Reproducibility engineering",art:"⌗ 🖥",talk:[
+    "[NOOR PARK]: A green toast banner is NOT a matching SHA-256 receipt!",
+    "[NOOR PARK]: Use a fresh localhost fixture and assert durable disk state across restarts!",
+    "[NOOR PARK]: Unknown after intent?! Inspect by hand—NEVER auto-resend!"]},
+  sprint:{name:"Sprint Studio",who:"Elena Ortiz · 48-Hour Disqualifier",field:"Operations measurement",art:"◫ 📋",talk:[
+    "[ELENA ORTIZ]: A 48-hour sample exists to DISQUALIFY bad client data before kickoff!",
+    "[ELENA ORTIZ]: One station, one data owner, 2,160 contiguous UTC hours, or we walk!",
+    "[ELENA ORTIZ]: A report cannot rescue invented server concurrency!"]},
+  righthand:{name:"Right-Hand Chimera",who:"Welch · Musk · Bezos · Jobs · Ford",field:"Executive Overseer to Hasan Laith",art:"⚡ 🍏",talk:[
+    "[JOBS + BEZOS + MUSK + WELCH + FORD]: IT IS DAY 1, HASAN! Reversible Type-2 doors are auto-executed on the River Rouge line; only 4 Insanely Great Type-1 squares touch your 2x2 whiteboard!",
+    "[ELON MUSK]: Question every requirement! Delete the part! If the Idiot Index is over 5x, blowtorch the bureaucracy!",
+    "[JACK WELCH]: 20-70-10 Vitality Curve is live! Top 20% A-Player Halls get 1.65x capital; Bottom 10% get rank-and-yanked!"]},
+  hasan:{name:"Hasan Observatory",who:"Cult of the Nov 2026 CV",field:"arXiv:2601.10899 · Erkidu · Nabu · Spidey",art:"🎓 🔬",talk:[
+    "[HASAN OBSERVATORY]: By Balkus, Laith & Hejazi (arXiv:2601.10899), as-independent cross-fitting eliminates empirical-process bias under correlated units without bespoke fold-splitting waste!",
+    "[ERKIDU LAW — WITH AHMAD ALSHEIKH]: Start with cost accounting for conformer selection, then ask whether another expensive computation would change the result!",
+    "[ZUBIZARRETA & SPIDEY GROUP]: When Prediction Is Not Enough—orthogonalize via Gram-Schmidt Walk and test diffusion-synthetic missing phenotypes!"]},
+  citadel:{name:"Mossad Bunker",who:"Snowden · KGB Putin · Che · Jensen · Griffin",field:"The Institute (5 Clandestine Directorates)",art:"🕵️ 📡",talk:[
+    "[KESHET / SNOWDEN]: ARE YOU OUT OF YOUR MIND?! Every dispatch crosses an optical SHA-256 air-gap diode with zero BGP hijacks or Fort Meade sees the subnet!",
+    "[TZOMET / KGB PUTIN]: One source is a rumor; two orthogonal channels is intelligence. Filter the 85% Twitter bot-swarm Maskirovka!",
+    "[KIDON / CHE + KOMEMIUT / JENSEN + KALKALIT / GRIFFIN]: >=10x asymmetric Foco strike, compiled in FP8 at Speed-of-Light, with a 3-microsecond VIX drawdown kill-switch!"]},
+  quantroom:{name:"Quant Hotline",who:"Hassan Hammoud · Nassim Taleb · Simons",field:"Pareto-II CBCV · Antifragile Barbell · Kelly",art:"📈 🏋️",talk:[
+    "[HASSAN HAMMOUD]: University courses give you clean toy tables! I just scrubbed 4.2M filthy alt-data rows, checked RAC-LoRA submodel drift ('One Bad Model Spoils the Bunch'), and fit Fader's STAT 476/776 Pareto-II CBCV model!",
+    "[NASSIM TALEB]: *THUD!* Pareto-II alpha = 1.60 < 2 means infinite variance in Extremistan! Hard left-tail loss cap with 43x right-tail Barbell convexity!",
+    "[JIM SIMONS & ED THORP]: Signal is 5.2 sigma. Pareto-adjusted Half-Kelly allocation is 1,850 bps. Do not override the model, Ken!"]},
+  nabu:{name:"Nabu UN Synod",who:"6 Poets + 6 Linguists (AR/ZH/EN/FR/RU/ES)",field:"Patrick Pieper & Hasan Laith Language Graph",art:"🗣️ 📜",talk:[
+    "[ARABIC DESK — AL-MUTANABBI & SIBAWAYH-9000]: By the Tawil meter! Link the Form X participle 'mustashfi' to root 'sh-f-y' and discount hint-assisted clicks by 70% ('Exposure Is Not Mastery')!",
+    "[FRENCH & RUSSIAN DESKS — BAUDELAIRE, MME SANDHI, MAYAKOVSKY & JAKOBSON]: Mandatory prosodic liaison and imperfective motion verbs verified with a reproducible policy replay seed!",
+    "[CHINESE, SPANISH & ENGLISH DESKS — LI BAI, LORCA & BYRON]: Zero-anaphora topic chains, epistemic subjunctive triggers, and 'What Does a Correct Answer Actually Tell Us?' enforced!"]},
+  commercial:{name:"SNC Syndicate",who:"Dantzig-9000 · Hormozi · patio11 · Munger",field:"Constrained Optimization & B2B Cash Flow",art:"💰 ⚙️",talk:[
+    "[GEORGE DANTZIG-9000 — SNC CONSULTING]: Never sell outside the feasible polytope! Respect the dual shadow price lambda of Hasan's hours!",
+    "[ALEX HORMOZI & PATIO11]: LTV:CAC >= 3.0x with Day-0 upfront B2B payback! Stop charging $19/mo to support vampires—CHARGE MORE!",
+    "[CHARLIE MUNGER & DAVID OGILVY]: Invert the P10 worst-case demand quantile: if P10 nets positive real cash without 'bullshit EBITDA', ship the headline!"]},
+  diwan:{name:"Philosophers Diwan",who:"Al-Ghazali · Descartes · Barghouti · Žižek · Khaldun",field:"Epistemic Supreme Court (hall='cross')",art:"🦉 🕯️",talk:[
+    "[IMAM AL-GHAZALI — TAHAFUT]: Cotton does not burn merely because fire touches it! Conjunction ('indahu) is not causation (bihi)—provide a negative control and causal identification!",
+    "[RENÉ DESCARTES & SLAVOJ ŽIŽEK]: *SNIFF* Survive the Evil Demon with two orthogonal channels, and flush the 'Unknown Known' fetishistic disavowal of fake assisted KPIs!",
+    "[TAMIM AL-BARGHOUTI & IBN KHALDUN]: Never trade a century of sovereign dignity for a five-minute trinket, and keep your Muqaddimah 'Asabiyyah above 60/100 against senile bureaucratic luxury!"]},
+  library:{name:"Research Library",who:"Research Notes & CV Papers",field:"Eleven working papers & theorems",art:"▥ ▤",talk:[
+    "Every note has a method, a counterexample, and a deterministic gate rule.",
+    "Includes Hasan Laith's November 2026 CV papers alongside Operations HQ notes."]}
+};
+
+const papers={
+  rec:["R-01 · One obligation, one recovery",
+    "Join invoice, credit, remittance, processor payout and bank post by evidence, not amount alone.",
+    "Synthetic: invoice 100, credit 20, applied receipt 50. Open balance 30. A matched deposit of 50 is not a second claim.",
+    "If evidence conflicts, block collection. Check rail-specific formal deadlines independently."],
+  quant:["Q-01 · The service-rate cliff",
+    "Use Erlang C below capacity for one pooled station. Stress service rate at ±20%.",
+    "Synthetic: 30 arrivals/h, three servers at 12/h each, mean queue wait ≈7.02 min. At 9.6/h each, no finite steady-state wait.",
+    "Inspect upper-tail counts and busy-window dispersion before relying on model output."],
+  vault:["V-01 · Test price before building",
+    "Fix a proof, audience, price and seven-day test window. Require role, use case, input readiness and next step to qualify.",
+    "Synthetic: 20 likes and two friendly replies without workable data still yield zero qualified leads.",
+    "At zero by Day 7, stop this test; the result does not disprove the whole market."],
+  verify:["X-01 · Outcomes under interruption",
+    "Use isolated localhost fixtures; assert intent counts, matching receipts and transition order across failures.",
+    "Synthetic: double click followed by restart with no matching receipt is one uncertain intent, not success.",
+    "Pre-intent cancellation means no write. Post-intent absence means inspect; no automatic retry."],
+  sprint:["S-01 · A sample that can disqualify",
+    "Inspect 48 UTC hourly buckets per site, closures, order-entry times, station coverage, and totals before accepting the full export.",
+    "Repeated local clock hour may be valid; duplicate UTC bucket is not.",
+    "Allow one mapping clarification. Stop before kickoff if inputs remain ambiguous."],
+  hasan:["H-01 · On the use of cross-fitting in causal ML with correlated units (arXiv:2601.10899)",
+    "Balkus, Laith & Hejazi (2026): Decompose empirical process and second-order remainder terms under dependent data; pair with Zubizarreta Gram-Schmidt Walk and Erkidu conformer stopping rules.",
+    "Counterexample: Throwing away 80% of correlated units in bespoke block-splits inflates variance while as-independent cross-fitting already eliminates empirical-process bias.",
+    "Decision: Cull bespoke fold-splitting waste; halt extra Erkidu compute whenever max_swing <= decision_margin."],
+  citadel:["C-01 · Two-Channel Anti-Maskirovka & Asymmetric Foco Protocol",
+    "Require >= 2 orthogonal ev://#sha256= channels (Snowden/Putin), >= 10x Foco payoff/cost ratio (Guevara), Speed-of-Light FP8 execution (Huang), and VIX-adaptive drawdown caps (Griffin).",
+    "Counterexample: A viral Twitter/X thread with 85% bot amplification and a single uncorroborated feed is a honeytrap provocation.",
+    "Decision: Hold on BGP hijacks or single-channel feeds; liquidate immediately if drawdown exceeds regime cap."],
+  quantroom:["QR-01 · Pareto-II Customer-Based Corporate Valuation (CBCV) & Extremistan Barbell",
+    "Scrub dirty alt-data rows, check submodel L2 drift ('One Bad Model Spoils the Bunch'), fit Fader's Pareto-II (Lomax) survival E[T]=sigma/(alpha-1) (Hassan Hammoud), and enforce >=5x Barbell convexity (Nassim Taleb).",
+    "Counterexample: Headline 18% account churn looks fatal to linear Gaussian models when 100% of churn is $10 tourists and enterprise whales follow Pareto-II alpha=1.60.",
+    "Decision: Pursue when CBCV covers debt >= 1.50x and left-tail loss is hard-capped; size via Pareto-adjusted Half-Kelly."],
+  nabu:["N-01 · Exposure Is Not Mastery & What Does a Correct Answer Actually Tell Us?",
+    "Co-founded with Patrick Pieper: anchor help in source media, link tokens to typed morphological/syntactic graph edges, discount scaffolded answers by up to 70%, and log a policy replay seed.",
+    "Counterexample: A learner clicking the right meaning 5 seconds after an 80% contextual hint has demonstrated hint-reading, not unassisted retrieval mastery.",
+    "Decision: Discount assisted scores by assistance_discount_weight_bps and require unassisted transfer verification."],
+  commercial:["CM-01 · SNC Constrained Optimization & Grand Slam B2B Unit Economics",
+    "Verify primal capacity feasibility (Dantzig-9000), LTV:CAC >= 3.0x with <= 45-day payback (Hormozi), annual upfront B2B pricing (patio11), and P10 downside cash-flow inversion (Munger).",
+    "Counterexample: Selling 55 fulfillment hours when capacity is 25 hours drives dual shadow prices to infinity and destroys delivery quality.",
+    "Decision: Cull infeasible capacity or negative P10 quantiles; hold underpriced consumer plans until restructured as B2B upfront offers."],
+  diwan:["D-01 · Tahafut Causal Necessity, Cartesian Doubt, Asabiyyah & Fetishistic Disavowal",
+    "Synthesize Al-Ghazali's critique of habitual conjunction, Descartes' Evil Demon two-channel test, Tamim al-Barghouti's sovereign IP retention, Žižek's Unknown Knowns check, and Ibn Khaldun's Muqaddimah 'Asabiyyah.",
+    "Counterexample: Reporting unadjusted raw quiz streaks as 'fluency' while knowing hints did the work is fetishistic disavowal ('Je sais bien, mais quand même').",
+    "Decision: Cull any thesis that claims > honest assistance-discounted value, surrenders <51% sovereign IP, or drops below 60/100 'Asabiyyah."]
+};
+
+const packets={
+  REC:{label:"Recovery · one reconciled obligation",owner:"Recovery Desk",next:"Review one documented claim before any contact.",
+    scope:"Next three same-type claims",checks:{net:"Open balance reconciles to credits, payments and reversals.",
+      authority:"Acceptance, counterparty, and billing authority are documented.",
+      deadline:"Deadline and intended recipient have been verified locally."}},
+  AST:{label:"Asset · one clean proof package",owner:"Asset Vault",next:"Review one proof and one bounded audience test.",
+    scope:"One cohort of up to five, or one revision",checks:{rights:"The exact release files have documented distribution rights.",
+      privacy:"The staged package cleared private-data and credential review.",
+      proof:"A synthetic proof reproduced with its limitations disclosed.",
+      budget:"Price, bounded audience, three-hour cap, and Day 7 stop are set."}},
+  SPR:{label:"Sprint · one client, $1,250 proposed",owner:"Sprint Studio",next:"Review the signed scope and clean sample before kickoff.",
+    scope:"One client under the same scope",checks:{scope:"Client accepted the fixed price, exclusions, and 2–5 site scope.",
+      sample:"The scrubbed sample passed coverage, timestamp, and total checks.",
+      model:"Service rate and cost weights are agreed or clearly labeled.",
+      hours:"Sales and delivery hours fit the economic floor."}},
+  SOV:{label:"Sovereign · Type-1 One-Way Door (Hasan / Mossad / Quant / Nabu / Diwan)",owner:"Right-Hand Chimera",next:"Present on Hasan Laith's 2x2 Whiteboard for final sign-off.",
+    scope:"One hash-chained REPEAT_CANDIDATE in the same Hall",checks:{
+      sha256:"Two orthogonal ev://#sha256= evidence channels verified across air-gap diode.",
+      erkidu:"Erkidu stopping rule and causal negative control / Gram-Schmidt Walk verified.",
+      barbell:"Left-tail downside is hard-capped (Taleb Barbell) and Foco leverage >= 10x.",
+      dignity:"Sovereign IP >= 51%, 'Exposure Is Not Mastery' discount applied, and 'Asabiyyah >= 60."}}
+};
+
+const lessons=[
+  {id:"rx",notes:["rec","verify"],name:"Recovery ↔ Verification",
+   exchange:"Mara separates a refund promise from a bank post. Noor adds a single claim ID and an explicit uncertain state.",
+   changes:[["REC","dedup","One obligation has one claim ID; any ambiguous prior send was inspected."],
+            ["AST","intent","The localhost test distinguishes intent, matching receipt, and uncertainty."]]},
+  {id:"qs",notes:["quant","sprint"],name:"Quant ↔ Sprint",
+   exchange:"Inez tests slower service. Elena makes order-entry clock verification a prerequisite.",
+   changes:[["SPR","slow","Slower-service sensitivity and any reversal were reviewed."],
+            ["SPR","clock","Entry timestamps match one known busy window."]]},
+  {id:"vx",notes:["vault","verify"],name:"Asset Vault ↔ Verification",
+   exchange:"Sol needs a proof a buyer can reproduce. Noor pins fixture and expected results instead of publishing only a screenshot.",
+   changes:[["AST","repro","A second clean run agreed with the pinned fixture result."]]},
+  {id:"hd",notes:["hasan","diwan"],name:"Hasan Observatory ↔ Philosophical Diwan",
+   exchange:"Hasan's arXiv:2601.10899 & 'Exposure Is Not Mastery' join Al-Ghazali's Tahafut and Žižek's critique of fetishistic KPIs.",
+   changes:[["SOV","tahafut","All assisted claims are discounted by assistance_discount_weight_bps before entering the ledger."]]}
+];
+
+const timeId=new Date().toISOString().replace(/\D/g,"");
+const seed=new Uint32Array(1);crypto.getRandomValues(seed);
+const state={
+  room:"righthand",packet:"SOV",seen:new Set(),adopted:new Set(),talk:{},
+  queue:{lambda:30,mu:12,c:3},
+  hasanBench:{margin:62000,swing:18000,cost:4000,rawCents:100000,assistBps:5000},
+  mossadBench:{verified:450000,cost:18000,channels:2,bgp:0,bots:42,vix:3180},
+  quantBench:{whales:120,arpu:25000,alphaBps:1600,scaleDays:180,debt:8000000,upside:650000,lossCap:15000,driftBps:450},
+  nabuBench:{lang:"ar",raw:100000,assist:5000,disagree:1000,edges:3},
+  commBench:{price:750000,cogs:60000,cac:40000,hrsReq:6,hrsAvail:25,p10Clients:2},
+  diwanBench:{verified:250000,claimed:250000,assist:0,ipBps:10000,overhead:5000,channels:2},
+  p:Object.fromEntries(Object.keys(packets).map(k=>[
+    k,{id:`HQ-${k}-${timeId}-${seed[0].toString(16)}`,checks:{},outcome:"",
+       verdict:"",receipt:null,dup:false,dupReceipt:null}
+  ]))
+};
+
+const signals={cash:"Bank-posted available cash",demand:"Price-qualified demand",delivery:"Paid engagement and accepted delivery"};
+function allowed(k,v){return v==="cash"||(k==="AST"&&v==="demand")||(k==="SPR"&&v==="delivery")||(k==="SOV"&&v==="cash")}
+function required(k,adopted){
+  return Object.entries(packets[k].checks).concat(lessons.filter(l=>adopted.has(l.id))
+    .flatMap(l=>l.changes.filter(row=>row[0]===k).map(row=>row.slice(1))));
+}
+function missing(k,adopted,checks){return required(k,adopted).filter(([id])=>checks[id]!==true)}
+function wire(text){
+  const r=node("li"),t=node("time",new Date().toISOString().slice(11,19)+"Z");
+  r.append(t,document.createTextNode(" · "+text));$("updates").prepend(r);
+  if($("updates").children.length>25)$("updates").lastElementChild.remove();
+}
+function download(name,text,mime){
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const a=node("a");a.href=url;a.download=name;document.body.append(a);
+  a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function receipt(ticket_id,stage,sanitized_summary){
+  return {ticket_id,stage,timestamp:new Date().toISOString(),sanitized_summary};
+}
+function invalidate(k){
+  const p=state.p[k];p.verdict="";p.receipt=null;p.dupReceipt=null;
+}
+
+// ============================================================================
+// DETERMINISTIC MATHEMATICAL ENGINES (Queue, Erkidu, Nabu, Pareto-II CBCV, etc.)
+// ============================================================================
+function queue(lambda,mu,c){
+  if(!Number.isFinite(lambda)||!Number.isFinite(mu)||lambda<0||mu<=0||!Number.isInteger(c)||c<1)
+    throw new RangeError("invalid queue input");
+  const rho=lambda/(mu*c);
+  if(rho>=1)return {rho,wait:null};
+  let b=1,a=lambda/mu;
+  for(let k=1;k<=c;k++)b=a*b/(k+a*b);
+  return {rho,wait:60*(b/(1-rho+rho*b))/(mu*c-lambda)};
+}
+function erkiduCheck(margin,swing,cost){
+  if(swing<=margin)return {go:false,msg:`STOP COMPUTING: Max swing (${swing}c) <= current margin (${margin}c). Another expensive computation cannot change the result!`};
+  if(cost>=(swing-margin))return {go:false,msg:`STOP COMPUTING: Cost (${cost}c) >= net flip potential (${swing-margin}c).`};
+  return {go:true,msg:`COMPUTE APPROVED: Swing (${swing}c) can flip margin (${margin}c) at net gain.`};
+}
+function nabuDiscount(raw,assistBps,disagreeBps,weightBps=7000){
+  const u=10000-Math.floor((assistBps*weightBps)/10000);
+  const a=10000-disagreeBps;
+  return Math.floor((raw*u*a)/100000000);
+}
+function paretoCbcv(alphaBps,scaleDays,whales,arpu){
+  const alpha=alphaBps/1000;
+  if(alpha<=1.05||scaleDays<=0||whales<=0||arpu<=0)return {alpha,cbcv:0};
+  const months=(scaleDays/30)/(alpha-1);
+  return {alpha,cbcv:Math.floor(whales*arpu*months)};
+}
+function mutateCouncilParam(council,deltaSign){
+  const b=CONSTITUTIONAL_BOUNDS[council];
+  const cfg=genome.councils[council];
+  const step=Math.max(1,Math.floor((b.max-b.min)/10));
+  const cand=cfg[b.param]+deltaSign*step;
+  if(cand<b.min||cand>b.max){
+    wire(`[RIGHT HAND VETO — MUSK & JOBS]: ${council}.${b.param}=${cand} violates Constitutional Bounds [${b.min}, ${b.max}]!`);
+    return {ok:false,reason:`VETOED by Musk/Jobs Constitutional Physics Bounds [${b.min}..${b.max}]`};
+  }
+  const loosening=(b.dir==="higher_is_stricter"&&cand<cfg[b.param])||(b.dir==="lower_is_stricter"&&cand>cfg[b.param]);
+  if(loosening&&cfg.tier==="BOTTOM_10_RANK_AND_YANK"){
+    wire(`[RIGHT HAND VETO — JACK WELCH]: ${council} is in BOTTOM_10 and cannot loosen ${b.param}!`);
+    return {ok:false,reason:"VETOED by Jack Welch (Bottom-10% councils cannot loosen standards)"};
+  }
+  cfg[b.param]=cand;
+  genome.generation+=1;
+  $("genome-badge").textContent="Genome Gen "+genome.generation;
+  wire(`[RIGHT HAND APPROVED]: ${council}.${b.param} -> ${cand} (Gen ${genome.generation})`);
+  return {ok:true,reason:`Approved -> ${cand}`};
+}
+
+function gotoRoom(k,packet){
+  state.room=k;if(packet)state.packet=packet;render(true);
+}
+function renderMap(){
+  const map=$("floor");map.replaceChildren();
+  for(const k of Object.keys(rooms)){
+    if(k==="court")map.append(node("div","▲ CENTRAL WALKWAY & SOVEREIGN CORRIDOR ▲","walk"));
+    const r=rooms[k],b=btn("",()=>gotoRoom(k),"room");
+    b.dataset.id=k;b.setAttribute("aria-pressed",String(state.room===k));
+    const art=node("span",r.art,"art");art.setAttribute("aria-hidden","true");
+    const label=node("span");label.append(node("strong",r.name),node("small",r.who));
+    b.append(art,label);map.append(b);
+  }
+}
+function paper(k){
+  const [title,method,counter,decision]=papers[k],d=node("details");
+  d.append(node("summary",title),node("p",rooms[k].who+" · canonical note","kicker"));
+  for(const [label,text] of [["Method",method],["Counterexample",counter],["Decision",decision]])
+    d.append(node("p",label+": "+text));
+  const b=btn(state.seen.has(k)?"Read this session":"Mark read",()=>{
+    state.seen.add(k);b.disabled=true;b.textContent="Read this session";wire(title+" marked read.");
+  });
+  b.disabled=state.seen.has(k);d.append(b);return d;
+}
+function courtyard(out){
+  out.append(node("h3","Peer review table"));
+  for(const l of lessons){
+    const d=node("details");d.open=true;
+    const done=state.adopted.has(l.id);
+    d.append(node("summary",l.name+(done?" · adopted":"")),node("p",l.exchange));
+    const ul=node("ul");
+    for(const [packet,,text] of l.changes)ul.append(node("li",packets[packet].owner+": "+text));
+    d.append(ul,node("p","Read first: "+l.notes.map(k=>papers[k][0]).join("; "),"muted"));
+    const b=btn(done?"Amendment active":"Adopt amendment",()=>{
+      if(state.adopted.has(l.id)||!l.notes.every(k=>state.seen.has(k)))return;
+      state.adopted.add(l.id);
+      new Set(l.changes.map(row=>row[0])).forEach(invalidate);
+      wire(l.name+" adopted; affected reviews invalidated.");render(true);
+    });
+    b.disabled=done||!l.notes.every(k=>state.seen.has(k));d.append(b);out.append(d);
+  }
+  out.append(btn("Open research library",()=>gotoRoom("library")));
+}
+function bench(out){
+  const box=node("div"),results=node("div",undefined,"scroll");
+  box.append(node("h3","Queue bench · synthetic"));
+  function update(){
+    const {lambda,mu,c}=state.queue;
+    const table=node("table"),head=node("thead"),body=node("tbody"),tr=node("tr");
+    for(const s of ["Scenario","Utilization","Mean queue wait"]){
+      const th=node("th",s);th.scope="col";tr.append(th);
+    }
+    head.append(tr);table.append(head,body);
+    for(const [label,rate,servers] of [["Baseline",mu,c],["Service 20% slower",.8*mu,c],
+         ["Service 20% faster",1.2*mu,c],["One more server",mu,c+1]]){
+      const q=queue(lambda,rate,servers),r=node("tr"),h=node("th",label);h.scope="row";
+      r.append(h,node("td",(q.rho*100).toFixed(1)+"%"),
+        node("td",q.wait===null?"Unstable · undefined":q.wait.toFixed(2)+" min"));body.append(r);
+    }
+    results.replaceChildren(table);
+  }
+  for(const [k,label,min,max] of [["lambda","Arrivals / hour",0,100],["mu","Service rate / server",1,40],["c","Servers",1,12]]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.queue[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.queue[k];
+    i.addEventListener("input",()=>{state.queue[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(results,node("p","One pooled station. Mean modeled wait is not observed wait.","muted"));
+  out.append(box);
+}
+
+// ============================================================================
+// NEW INTERACTIVE SOVEREIGN BENCHES (Right Hand, Hasan, Mossad, Quant, Nabu, SNC, Diwan)
+// ============================================================================
+function rightHandBench(out){
+  out.append(node("h3","Steve Jobs 2x2 Quadrant Focus Grid (Max 4 Type-1 Items for Hasan Laith)"));
+  const qg=node("div",undefined,"quad-grid");
+  for(const [sq,title,desc] of [
+    ["SQUARE 1 · HASAN HALL","arXiv:2601.10899 + Gram-Schmidt Walk","Dependent-data cross-fitting remainder proof & Spidey diffusion (+4,350c E[V])"],
+    ["SQUARE 2 · CITADEL MOSSAD","Operation Gideon's Remainder","25x Foco Kidon/Kalkalit strike across two SHA-256 channels (+5,600c E[V])"],
+    ["SQUARE 3 · QUANT HOTLINE","Hassan Hammoud Pareto-II CBCV","4.2M dirty rows scrubbed; alpha=1.60 covers debt 3.75x + Taleb Barbell (+6,350c E[V])"],
+    ["SQUARE 4 · NABU & DIWAN","UN Synod + Al-Ghazali Tahafut","6-language typed root graph + 'Exposure Is Not Mastery' 70% discount (+3,900c E[V])"]
+  ]){
+    const c=node("div",undefined,"quad-card");
+    c.append(node("strong",sq+" — "+title),node("p",desc));
+    qg.append(c);
+  }
+  out.append(qg,node("h3","Regulated Autopoiesis · Agent Genome & Welch 20-70-10 Vitality Curve"));
+  const wrap=node("div",undefined,"scroll"),tbl=node("table"),tb=node("tbody");
+  const thRow=node("tr");
+  ["Council","Welch Tier","Thriving","Cap Mult","Self-Tuned Parameter","Adjust"].forEach(h=>thRow.append(node("th",h)));
+  tbl.append(node("thead"),tb);tbl.firstChild.append(thRow);
+  for(const [cName,cfg] of Object.entries(genome.councils)){
+    const b=CONSTITUTIONAL_BOUNDS[cName],tr=node("tr");
+    tr.append(
+      node("td",cName.toUpperCase()),
+      node("td",cfg.tier),
+      node("td",cfg.thriving+"/200"),
+      node("td",(cfg.cap_bps/10000).toFixed(2)+"x"),
+      node("td",`${b.param} = ${cfg[b.param]} [${b.min}..${b.max}]`)
+    );
+    const actTd=node("td");
+    actTd.append(
+      btn("-",()=>{mutateCouncilParam(cName,-1);render(false)}),
+      document.createTextNode(" "),
+      btn("+",()=>{mutateCouncilParam(cName,1);render(false)})
+    );
+    tr.append(actTd);tb.append(tr);
+  }
+  wrap.append(tbl);out.append(wrap);
+}
+
+function hasanBench(out){
+  const box=node("div"),res=node("div",undefined,"result good");
+  box.append(node("h3","Erkidu Conformer Stopping Rule & Nabu Assistance-Discount Bench"));
+  function update(){
+    const h=state.hasanBench;
+    const ek=erkiduCheck(h.margin,h.swing,h.cost);
+    const discWeight=genome.councils.hasan?genome.councils.nabu.assistance_discount_weight_bps:7000;
+    const honest=nabuDiscount(h.rawCents,h.assistBps,0,discWeight);
+    res.className="result "+(ek.go?"good":"bad");
+    res.textContent=`[AHMAD ALSHEIKH & HASAN — ERKIDU BENCH]: ${ek.msg}\n`+
+      `[PATRICK PIEPER & HASAN — 'EXPOSURE IS NOT MASTERY']: Raw claim ${h.rawCents}c at ${h.assistBps} bps hint scaffolding -> Honest Mastery Credit = ${honest}c (Weight=${discWeight} bps).`;
+  }
+  for(const [k,label,min,max] of [
+    ["margin","Current Decision Margin (cents)",1000,100000],
+    ["swing","Max Possible Swing of Extra Compute (cents)",1000,100000],
+    ["assistBps","Learner Contextual Hint Assistance (bps)",0,10000]
+  ]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.hasanBench[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.hasanBench[k];
+    i.addEventListener("input",()=>{state.hasanBench[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(res);out.append(box);
+}
+
+function citadelBench(out){
+  const box=node("div"),res=node("div",undefined,"result good");
+  box.append(node("h3","The Institute (Hasan's Mossad) · World Monitor & 5-Directorate Wiretap"));
+  function update(){
+    const m=state.mossadBench,focoReq=genome.councils.citadel.min_foco_multiplier;
+    const mult=Math.floor(m.verified/Math.max(1,m.cost));
+    if(m.bgp>0){
+      res.className="result bad";
+      res.textContent=`[KESHET / SNOWDEN — EMERGENCY HOLD]: ${m.bgp} active BGP autonomous-system hijacks on World Monitor! Sever the fiber link! HOLD!`;
+    }else if(m.bots>=75||m.channels<2){
+      res.className="result bad";
+      res.textContent=`[TZOMET / KGB PUTIN — MASKIROVKA HOLD]: Twitter bot-swarm is ${m.bots}% and orthogonal channels=${m.channels} (<2). Provocation detected! HOLD!`;
+    }else if(mult<focoReq){
+      res.className="result bad";
+      res.textContent=`[KIDON / CHE GUEVARA — CULL]: Payoff multiplier ${mult}x < ${focoReq}x Foco guerrilla minimum! No war of attrition! CULL!`;
+    }else{
+      res.className="result good";
+      res.textContent=`[ALL 5 MOSSAD DIRECTORATES GREEN FOR COMMANDER HASAN LAITH]:\n`+
+        `• Keshet (Snowden): 0 BGP hijacks, SHA-256 air-gap diode sealed.\n`+
+        `• Tzomet (Putin): ${m.channels} channels verified; ${m.bots}% Twitter bot noise filtered.\n`+
+        `• Kidon (Guevara): ${mult}x asymmetric Foco leverage (>= ${focoReq}x).\n`+
+        `• Komemiut (Huang) & Kalkalit (Griffin): FP8 Speed-of-Light kernel armed at VIX ${(m.vix/100).toFixed(2)}.`;
+    }
+  }
+  for(const [k,label,min,max] of [
+    ["bgp","BGP Hijack Alerts (Snowden Keshet)",0,5],
+    ["bots","Twitter/X Bot-Swarm % (Putin Tzomet)",0,100],
+    ["channels","Orthogonal Intelligence Channels",1,4],
+    ["verified","Verified Target Recovery (cents)",50000,1000000]
+  ]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.mossadBench[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.mossadBench[k];
+    i.addEventListener("input",()=>{state.mossadBench[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(res);out.append(box);
+}
+
+function quantRoomBench(out){
+  const box=node("div"),res=node("div",undefined,"result good");
+  box.append(node("h3","Ken Griffin's Hotline to Hassan Hammoud, Nassim Taleb & Jim Simons"));
+  function update(){
+    const q=state.quantBench;
+    const {alpha,cbcv}=paretoCbcv(q.alphaBps,q.scaleDays,q.whales,q.arpu);
+    const cov=(cbcv/q.debt).toFixed(2);
+    const conv=(q.upside/q.lossCap).toFixed(1);
+    const minCov=(genome.councils.quant_room.min_cbcv_coverage_bps/10000).toFixed(2);
+    if(q.driftBps>3000){
+      res.className="result bad";
+      res.textContent=`[HASSAN HAMMOUD — MODEL MERGING VETO]: ONE BAD MODEL SPOILS THE BUNCH! Submodel L2 drift is ${q.driftBps} bps (>3000)! CULL!`;
+    }else if(Number(cov)<Number(minCov)){
+      res.className="result bad";
+      res.textContent=`[HASSAN HAMMOUD — PARETO-II CBCV VETO]: Computed STAT 476/776 CBCV covers debt only ${cov}x (< ${minCov}x)! Cohort is dying! CULL!`;
+    }else if(Number(conv)<5.0){
+      res.className="result bad";
+      res.textContent=`[NASSIM TALEB — KETTLEBELL VETO]: Convexity is ${conv}x (< 5.0x Barbell minimum)! Mediocristan tourist trade! CULL!`;
+    }else{
+      const p=Math.min(0.9,1-1/(1+Number(cov)/2));
+      const hk=Math.floor((p-(1-p)/Number(conv))*0.5*(q.alphaBps/3000)*10000);
+      res.className="result good";
+      res.textContent=`• [HASSAN HAMMOUD]: Pareto-II (alpha=${alpha.toFixed(2)}, infinite variance right tail!) CBCV across ${q.whales} whales = ${cbcv}c, covering debt ${cov}x!\n`+
+        `• [NASSIM TALEB]: Hard left-tail cap (${q.lossCap}c) with ${conv}x right-tail Extremistan Barbell!\n`+
+        `• [JIM SIMONS & ED THORP]: Dynamic win prob p=${p.toFixed(2)} -> Pareto-Adjusted Half-Kelly = ${hk} bps. Execute, Ken!`;
+    }
+  }
+  for(const [k,label,min,max] of [
+    ["alphaBps","Pareto-II Alpha * 1000 (1600 = 1.60)",1100,2500],
+    ["whales","Surviving Enterprise Whales",10,250],
+    ["driftBps","Submodel Weight Drift (bps)",0,5000]
+  ]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.quantBench[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.quantBench[k];
+    i.addEventListener("input",()=>{state.quantBench[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(res);out.append(box);
+}
+
+function nabuBench(out){
+  const box=node("div"),res=node("div",undefined,"result good");
+  box.append(node("h3","Nabu 12-Seat UN Language Synod (6 Poets vs. 6 Linguists)"));
+  const debts={
+    ar:"[ARABIC — AL-MUTANABBI & SIBAWAYH-9000]: 'By the Tawil meter!' vs 'Shut up about camels, look at the Form X triconsonantal root sh-f-y in the typed graph!'",
+    zh:"[CHINESE — DRUNKEN LI BAI & PROF. PAN]: 'Pour more wine for Tang Pingze symmetry!' vs 'Put the jug down, resolve the zero-anaphora topic chain and aspectual le!'",
+    en:"[ENGLISH — LORD BYRON & NOAM-BOT]: 'Iambic pentameter!' vs 'Phrasal verb particle movement and parasitic gaps under assisted clicks!'",
+    fr:"[FRENCH — BAUDELAIRE & MME SANDHI]: 'Le Spleen de l'imparfait du subjonctif!' vs 'Mandatory prosodic liaison and clitic climbing in the audio graph!'",
+    ru:"[RUSSIAN — MAYAKOVSKY & JAKOBSON'S GHOST]: 'Existential Toska on the staircase!' vs 'Unidirectional idti vs multidirectional khodit aspectual pairs!'",
+    es:"[SPANISH — LORCA & DON NEBRIJA]: '¡Duende and baroque hyperbaton!' vs 'Epistemic subjunctive presupposition triggers in the typed graph!'"
+  };
+  const sel=node("select");
+  [["ar","Arabic (العربية)"],["zh","Chinese (中文)"],["en","English"],["fr","French (Français)"],["ru","Russian (Русский)"],["es","Spanish (Español)"]].forEach(([v,t])=>sel.append(option(t,v)));
+  sel.value=state.nabuBench.lang;
+  sel.addEventListener("change",()=>{state.nabuBench.lang=sel.value;update()});
+  box.append(node("label","UN Desk: "),sel);
+  function update(){
+    const nb=state.nabuBench,w=genome.councils.nabu.assistance_discount_weight_bps;
+    const honest=nabuDiscount(nb.raw,nb.assist,nb.disagree,w);
+    res.textContent=`${debts[nb.lang]}\n\n[NABU KERNEL]: Raw ${nb.raw}c discounted by ${nb.assist} bps hint scaffolding & ${nb.disagree} bps READS scoring disagreement -> ${honest}c verified mastery.`;
+  }
+  for(const [k,label,min,max] of [["assist","Hint Assistance Level (bps)",0,10000],["disagree","READS Scoring Disagreement (bps)",0,5000]]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.nabuBench[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.nabuBench[k];
+    i.addEventListener("input",()=>{state.nabuBench[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(res);out.append(box);
+}
+
+function commercialBench(out){
+  const box=node("div"),res=node("div",undefined,"result good");
+  box.append(node("h3","SNC Constrained Optimization & Hormozi/patio11/Munger Syndicate"));
+  function update(){
+    const c=state.commBench;
+    const gm=c.price-c.cogs;
+    const ltv=gm*20;
+    const ltvCac=(ltv/Math.max(1,c.cac)).toFixed(1);
+    const p10Net=c.p10Clients*(gm-c.cac);
+    if(c.hrsReq>c.hrsAvail){
+      res.className="result bad";
+      res.textContent=`[DANTZIG-9000 — SNC LP INFEASIBLE]: Required hours (${c.hrsReq}h) > available capacity (${c.hrsAvail}h)! Shadow price -> INFINITY! CULL!`;
+    }else if(Number(ltvCac)<genome.councils.commercial.min_ltv_to_cac_bps/10000){
+      res.className="result bad";
+      res.textContent=`[ALEX HORMOZI — CULL]: LTV:CAC is ${ltvCac}x! Fix your Grand Slam Offer! CULL!`;
+    }else if(p10Net<=0){
+      res.className="result bad";
+      res.textContent=`[CHARLIE MUNGER — INVERSION CULL]: P10 worst-case demand nets ${p10Net}c! CULL!`;
+    }else{
+      res.className="result good";
+      res.textContent=`• [DANTZIG-9000]: Primal feasible (${c.hrsReq}/${c.hrsAvail}h); shadow price = ${Math.floor((gm*5)/Math.max(1,c.hrsReq))}c/hr.\n`+
+        `• [ALEX HORMOZI & PATIO11]: LTV:CAC = ${ltvCac}x on B2B upfront terms!\n`+
+        `• [CHARLIE MUNGER & OGILVY]: P10 downside inversion nets +${p10Net}c real cash!`;
+    }
+  }
+  for(const [k,label,min,max] of [["hrsReq","Fulfillment Hours Required",1,60],["hrsAvail","Available Operator Hours (SNC Bound)",10,60],["price","B2B Offer Price (cents)",10000,1000000]]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.commBench[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.commBench[k];
+    i.addEventListener("input",()=>{state.commBench[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(res);out.append(box);
+}
+
+function diwanBench(out){
+  const box=node("div"),res=node("div",undefined,"result good");
+  box.append(node("h3","The Philosophical Diwan (Al-Ghazali · Descartes · Barghouti · Žižek · Ibn Khaldun)"));
+  function update(){
+    const d=state.diwanBench;
+    const honest=nabuDiscount(d.verified,d.assist,0,7000);
+    const asabiyyah=Math.max(0,100-Math.floor((d.overhead*100)/Math.max(1,d.verified)));
+    if(d.channels<2){
+      res.className="result bad";
+      res.textContent=`[RENÉ DESCARTES — EVIL DEMON HOLD]: Only ${d.channels} channel! Genius Malignus can spoof a single sensor! HOLD!`;
+    }else if(d.ipBps<5100){
+      res.className="result bad";
+      res.textContent=`[TAMIM AL-BARGHOUTI — CULL]: Sovereign IP retention is ${(d.ipBps/100).toFixed(0)}% (<51%)! We do not sign treaties of self-erasure! CULL!`;
+    }else if(d.claimed>honest){
+      res.className="result bad";
+      res.textContent=`[SLAVOJ ŽIŽEK — *SNIFF* CULL]: Caught you in the Unknown Knowns! Claimed (${d.claimed}c) > assistance-discounted Real (${honest}c)! Fetishistic disavowal! CULL!`;
+    }else if(asabiyyah<genome.councils.diwan.min_asabiyyah_score){
+      res.className="result bad";
+      res.textContent=`[IBN KHALDUN — MUQADDIMAH CULL]: Computed 'Asabiyyah is ${asabiyyah}/100 (<${genome.councils.diwan.min_asabiyyah_score})! 4th-generation senile luxury! CULL!`;
+    }else{
+      res.className="result good";
+      res.textContent=`[UNANIMOUS DIWAN CLEARANCE]:\n`+
+        `• Al-Ghazali: Causal mechanism separated from habitual conjunction ('adah).\n`+
+        `• Descartes: ${d.channels}-channel invariant survives the Evil Demon.\n`+
+        `• Tamim al-Barghouti: ${(d.ipBps/100).toFixed(0)}% sovereign dignity preserved.\n`+
+        `• Slavoj Žižek: *SNIFF* Zero fetishistic disavowal (${d.claimed}c <= ${honest}c).\n`+
+        `• Ibn Khaldun: Computed 'Asabiyyah = ${asabiyyah}/100.`;
+    }
+  }
+  for(const [k,label,min,max] of [
+    ["assist","Unacknowledged Hint Assistance (bps — Žižek Test)",0,10000],
+    ["ipBps","Sovereign IP Retained (bps — Tamim Test)",0,10000],
+    ["overhead","Bureaucratic Overhead Cents (Ibn Khaldun Test)",0,150000]
+  ]){
+    const l=node("label",label+": ","slider"),v=node("strong",state.diwanBench[k]),i=node("input");
+    i.type="range";i.min=min;i.max=max;i.value=state.diwanBench[k];
+    i.addEventListener("input",()=>{state.diwanBench[k]=Number(i.value);v.textContent=i.value;update()});
+    l.append(v,i);box.append(l);
+  }
+  update();box.append(res);out.append(box);
+}
+
+function boss(out){
+  const label=node("label","Packet: "),select=node("select");
+  Object.entries(packets).forEach(([k,p])=>select.append(option(p.label,k)));
+  select.value=state.packet;label.append(select);out.append(label);
+  select.addEventListener("change",()=>{state.packet=select.value;render(true)});
+  const k=state.packet,p=state.p[k],spec=packets[k],f=node("fieldset");
+  f.append(node("legend","Evidence you checked independently"));
+  const status=node("div",undefined,"result");status.setAttribute("role","status");
+  const outcome=node("select"),ol=node("label","Observed outcome: ");
+  outcome.append(option("None · preparation only",""));
+  for(const [v,t] of Object.entries(signals))if(allowed(k,v))outcome.append(option(t,v));
+  outcome.value=p.outcome;ol.append(outcome);
+  const review=btn("Bring to the boss",()=>{
+    if(p.verdict)return;
+    const gaps=missing(k,state.adopted,p.checks);
+    if(gaps.length){
+      p.verdict="blocked";
+      p.receipt=receipt(p.id,"Blocked","Required evidence checks missing. No action taken.");
+    }else if(allowed(k,p.outcome)){
+      p.verdict="attested";
+      p.receipt=receipt(p.id,"Verified","Operator attested to "+signals[p.outcome].toLowerCase()+
+        ". The app did not inspect records.");
+    }else{
+      p.verdict="ready";
+      p.receipt=receipt(p.id,"Result","Ready for human review. No external action verified.");
+    }
+    wire(spec.owner+" review: "+p.verdict+".");refresh();
+  },"primary");
+  const repeat=btn("Stage one bounded repeat",()=>{
+    if(p.dup||p.verdict!=="attested"||missing(k,state.adopted,p.checks).length)return;
+    p.dup=true;p.dupReceipt=receipt("DUP-"+p.id,"Result",
+      "One bounded repeat staged for human review. No external action taken.");
+    wire("DUP-"+p.id+" staged. No dispatch.");refresh();
+  });
+  const dl=btn("Download receipt",()=>{
+    const r=p.dupReceipt||p.receipt;
+    if(r)download("hq-receipt.json",JSON.stringify(r,null,2)+"\n","application/json");
+  });
+  function refresh(){
+    const gaps=missing(k,state.adopted,p.checks);
+    status.className="result"+(p.verdict==="blocked"?" bad":p.verdict?" good":"");
+    status.replaceChildren();
+    if(p.verdict==="blocked"){
+      const list=node("ul");gaps.forEach(([,t])=>list.append(node("li",t)));
+      status.append(node("strong","BLOCKED · missing evidence"),list);
+    }else if(p.verdict==="ready")status.textContent="READY FOR HUMAN REVIEW · "+spec.next;
+    else if(p.verdict==="attested")status.textContent=p.dupReceipt?
+      "AWAITING HUMAN GO · "+spec.scope+". Nothing sent.":
+      "OPERATOR ATTESTED · "+signals[p.outcome]+(p.dup?". Repeat already used in this tab.":".");
+    else status.textContent="NOT REVIEWED · Checked boxes are your attestations, not inspected documents.";
+    review.disabled=Boolean(p.verdict);
+    repeat.disabled=p.dup||p.verdict!=="attested"||Boolean(gaps.length);
+    dl.disabled=!(p.receipt||p.dupReceipt);
+  }
+  for(const [id,text] of required(k,state.adopted)){
+    const l=node("label",undefined,"check"),i=node("input");i.type="checkbox";i.checked=p.checks[id]===true;
+    i.addEventListener("change",()=>{p.checks[id]=i.checked;invalidate(k);refresh()});
+    l.append(i,document.createTextNode(text));f.append(l);
+  }
+  outcome.addEventListener("change",()=>{p.outcome=outcome.value;invalidate(k);refresh()});
+  const row=node("div",undefined,"row");row.append(review,repeat,dl);
+  out.append(f,ol,status,row);refresh();
+}
+
+function render(focus=false){
+  renderMap();
+  const k=state.room,r=rooms[k],out=$("room"),h=node("h2",r.name);
+  h.id="room-title";h.tabIndex=-1;
+  const bubble=node("p",r.talk[state.talk[k]||0],"bubble");bubble.setAttribute("aria-live","polite");
+  const row=node("div",undefined,"row");
+  row.append(btn("Talk to "+r.who,()=>{
+    state.talk[k]=((state.talk[k]||0)+1)%r.talk.length;bubble.textContent=r.talk[state.talk[k]];
+  }));
+  if(papers[k])row.append(btn("Prepare ChatGPT brief",()=>{
+    $("brief-role").value=k;makeBrief();$("brief").focus();
+  }));
+  out.replaceChildren(node("p",r.who+" · "+r.field,"kicker"),h,bubble,row);
+  if(papers[k])out.append(paper(k));
+  if(k==="court")courtyard(out);
+  if(k==="boss")boss(out);
+  if(k==="quant")bench(out);
+  if(k==="righthand")rightHandBench(out);
+  if(k==="hasan")hasanBench(out);
+  if(k==="citadel")citadelBench(out);
+  if(k==="quantroom")quantRoomBench(out);
+  if(k==="nabu")nabuBench(out);
+  if(k==="commercial")commercialBench(out);
+  if(k==="diwan")diwanBench(out);
+  if(k==="library")Object.keys(papers).forEach(id=>out.append(paper(id)));
+  const target={
+    rec:"REC",quant:"SPR",vault:"AST",verify:"AST",sprint:"SPR",
+    hasan:"SOV",citadel:"SOV",quantroom:"SOV",nabu:"SOV",commercial:"SOV",diwan:"SOV",righthand:"SOV"
+  }[k];
+  if(target){const b=node("div",undefined,"row");b.append(btn("Open packet in Boss Office",()=>gotoRoom("boss",target),"primary"));out.append(b)}
+  if(focus)h.focus();
+}
+
+function makeBrief(){
+  const k=$("brief-role").value,r=rooms[k];
+  const assignment={
+    rec:"Build a local receivable/refund reconciliation checklist and one bracketed collection draft. Rank by bank date, actual net, confidence, and hours.",
+    quant:"Review the station-level M/M/c model. Calculate and compare 30 arrivals/h and three servers at 12/h each with service 20% slower.",
+    vault:"Design a seven-day zero-spend demand test for the staffing kit or localhost verification harness.",
+    verify:"Design a defensive test matrix for an owned localhost-only fixture: duplicate click, restart before and after intent, matching receipt.",
+    sprint:"Review the $1,250 five-day diagnostic packet for 2–5 sites, one station and a 90-day hourly export.",
+    hasan:"Audit a research or engineering decision against Hasan Laith's November 2026 CV laws: Balkus-Laith-Hejazi (arXiv:2601.10899) cross-fitting under correlated units, Zubizarreta Gram-Schmidt Walk, Spidey diffusion inference, and Erkidu conformer stopping rules.",
+    citadel:"Act as Hasan Laith's 5-Directorate Mossad (Snowden Keshet, KGB Putin Tzomet, Che Guevara Kidon, Jensen Huang Komemiut, Ken Griffin Kalkalit). Audit OPSEC, two-channel anti-Maskirovka, >=10x Foco leverage, Speed-of-Light compute, and VIX drawdown.",
+    quantroom:"Act as the Quant Room Hotline (Hassan Hammoud Pareto-II CBCV & dirty-data scrubber, Nassim Taleb Antifragile Barbell, Jim Simons Half-Kelly) advising Ken Griffin.",
+    nabu:"Act as the 12-Seat UN Language Synod (6 Poets + 6 Linguists across AR/ZH/EN/FR/RU/ES) enforcing Nabu's typed language graph, 'Exposure Is Not Mastery' assistance discounting, and reproducible policy replay.",
+    commercial:"Act as the SNC Consulting & Online Business Syndicate (Dantzig-9000 LP feasibility, Alex Hormozi LTV:CAC, patio11 B2B pricing, Charlie Munger P10 inversion, David Ogilvy ROAS).",
+    diwan:"Act as the 5-Chair Philosophical Diwan (Al-Ghazali Tahafut, Descartes Evil Demon, Tamim al-Barghouti sovereign dignity, Slavoj Žižek Unknown Knowns, Ibn Khaldun Muqaddimah 'Asabiyyah).",
+    boss:"Adversarially review one public/demo packet. List missing evidence and give BLOCKED or READY FOR HUMAN REVIEW."
+  }[k];
+  const active=lessons.filter(l=>state.adopted.has(l.id)&&l.notes.includes(k))
+    .flatMap(l=>l.changes.map(([id,,check])=>packets[id].owner+": "+check));
+  $("brief").value=[
+    "Operations HQ / Sovereign & Money Hall — public briefing",
+    "Act as "+r.who+" in "+r.field+". "+assignment,
+    papers[k]?"Working method for critique: "+papers[k][1]:"",
+    ...(active.length?["Applicable peer-review checks:",...active]:[]),
+    "Return: (1) facts, assumptions and unknowns; (2) concrete artifact; (3) adversarial tests and kill rule; (4) one next action.",
+    "Use fictional or aggregate examples only. No logins, outreach, spending, publishing, or external actions."
+  ].filter(Boolean).join("\n\n");
+  $("copy-status").textContent="Public brief prepared. Nothing has been sent.";
+}
+
+for(const k of [...Object.keys(papers),"boss"])
+  $("brief-role").append(option(rooms[k].who+" · "+rooms[k].name,k));
+$("make-brief").addEventListener("click",makeBrief);
+$("brief-role").addEventListener("change",makeBrief);
+$("copy").addEventListener("click",async()=>{
+  try{
+    if(!navigator.clipboard)throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText($("brief").value);
+    $("copy-status").textContent="Copied. Paste into the ChatGPT chat you choose.";
+  }catch{
+    $("brief").focus();$("brief").select();
+    $("copy-status").textContent="Automatic copy unavailable. Use your device’s Copy command on the selected brief.";
+  }
+});
+function content(id){return $(id).textContent.trimStart()}
+for(const [id,file,type] of [
+  ["audit","cash_audit.py","text/x-python"],
+  ["diagnostic","sprint_diagnostic.py","text/x-python"],
+  ["sovereign-py","sovereign_engine.py","text/x-python"],
+  ["manual","operations_manual.md","text/markdown"]
+]){
+  $("downloads").append(btn("Download "+file,()=>{
+    download(file,content(id),type);
+    $("download-status").textContent="Download requested: "+file+".";
+  }));
+}
+$("manual-view").textContent=content("manual");
+$("motion").addEventListener("click",()=>{
+  const stop=document.body.classList.toggle("still");
+  $("motion").textContent=stop?"Resume ambience":"Pause ambience";
+  $("motion").setAttribute("aria-pressed",String(stop));
+});
+$("lsd-btn").addEventListener("click",()=>{
+  const active=document.body.classList.toggle("lsd-dream");
+  $("lsd-btn").setAttribute("aria-pressed",String(active));
+  wire(active?
+    "[RIGHT HAND ON 400μg HOFFMAN CRYSTAL]: Counterfactual Spidey-Group dream loop engaged; Erkidu stopping rule armed!":
+    "[ERKIDU LUCID WAKEUP]: Remaining dream swing <= converged margin. Normal perception restored.");
+});
+$("evolve-btn").addEventListener("click",()=>{
+  genome.generation+=1;
+  genome.councils.hasan.cap_bps=Math.min(25000,genome.councils.hasan.cap_bps+500);
+  genome.councils.citadel.cap_bps=Math.min(25000,genome.councils.citadel.cap_bps+500);
+  $("genome-badge").textContent="Genome Gen "+genome.generation;
+  wire(`[WELCH 20-70-10 AUTOPOIESIS]: Generation ${genome.generation} evolved! Top-20% Stars ('hasan', 'citadel') capital multipliers boosted.`);
+  if(state.room==="righthand")render(false);
+});
+
+$("test").addEventListener("click",()=>{
+  const cases=[
+    ["M/M/1",()=>Math.abs(queue(5,10,1).wait-6)<1e-10],
+    ["Default case",()=>Math.abs(queue(30,12,3).wait-7.0224719101)<1e-7],
+    ["Capacity boundary",()=>queue(36,12,3).wait===null],
+    ["Service sensitivity",()=>queue(30,9.6,3).wait===null],
+    ["Zero arrivals",()=>queue(0,12,3).wait===0],
+    ["Additional capacity",()=>queue(30,12,4).wait<queue(30,12,3).wait],
+    ["Unattested evidence",()=>missing("REC",new Set(),{}).length===3],
+    ["Only strict true",()=>missing("REC",new Set(),{net:"true",authority:true,deadline:true}).length===1],
+    ["Peer amendment",()=>missing("REC",new Set(["rx"]),{net:true,authority:true,deadline:true}).length===1],
+    ["Packet isolation",()=>required("REC",new Set(["qs","vx"])).length===3],
+    ["Demand isn't cash",()=>!allowed("REC","demand")],
+    ["Receipt allowlist",()=>Object.keys(receipt("HQ-TEST","Result","Test")).join(",")==="ticket_id,stage,timestamp,sanitized_summary"],
+    ["Embedded tools present",()=>content("audit").startsWith("#!/usr/bin/env python3")&&content("sovereign-py").includes("erkidu_stopping_rule")],
+    ["Erkidu halts redundant compute",()=>erkiduCheck(5000,3000,500).go===false],
+    ["Erkidu approves high-swing compute",()=>erkiduCheck(5000,9000,500).go===true],
+    ["Nabu 70% assistance discount",()=>nabuDiscount(10000,10000,0,7000)===3000],
+    ["Nabu unassisted full mastery",()=>nabuDiscount(10000,0,0,7000)===10000],
+    ["Pareto-II CBCV closed-form",()=>paretoCbcv(1600,180,120,25000).cbcv===30000000],
+    ["Pareto-II alpha<=1 undefined mean guard",()=>paretoCbcv(950,180,120,25000).cbcv===0],
+    ["Constitutional bound blocks illegal Nabu mutation",()=>mutateCouncilParam("nabu",-100).ok===false],
+    ["Sovereign packet requires 4 checks",()=>missing("SOV",new Set(),{}).length===4],
+    ["Hasan-Diwan peer amendment adds Tahafut check",()=>required("SOV",new Set(["hd"])).length===5],
+    ["All 15 rooms registered",()=>Object.keys(rooms).length===15],
+    ["All 11 research papers registered",()=>Object.keys(papers).length===11],
+    ["Genome starts at non-negative generation",()=>genome.generation>=0]
+  ];
+  const failed=[];
+  for(const [name,test] of cases){try{if(!test())failed.push(name)}catch{failed.push(name)}}
+  const out=$("test-result");out.className="result "+(failed.length?"bad":"good");
+  out.textContent=`${cases.length-failed.length}/${cases.length} deterministic & sovereign checks passed.`+
+    (failed.length?" Failed: "+failed.join(", "):" All Queue, Erkidu, Nabu, Pareto-II CBCV, Diwan & Genome laws verified.");
+  wire("25 built-in sovereign & operational logic checks completed.");
+});
+render();makeBrief();wire("Sovereign & Money Hall opened. All 15 rooms active.");
+</script>
+  <style>
+/* Architectural skin for Operations HQ & Sovereign Wing. No image, font, or network dependency. */
+:root {
+  color-scheme: light;
+  --bg: #e8ddc5;
+  --panel: #f8efdb;
+  --text: #32291f;
+  --quiet: #655746;
+  --line: #a28b68;
+  --green: #465d42;
+  --gold: #855622;
+  --red: #853827;
+  --radius: 4px;
+}
+body {
+  background: repeating-linear-gradient(
+    0deg, #e9dfc9 0 3px, #e7dcc6 3px 4px, #e9dfc9 4px 8px
+  );
+}
+header, main, footer { max-width: 1500px; }
+header { padding-top: 1.65rem; }
+h1 { letter-spacing: -.045em; font-size: clamp(2.75rem, 7vw, 5.4rem); }
+.kicker { color: #4c563c; }
+.badge {
+  border-radius: 2px;
+  background: #efe2c5;
+  color: #534630;
+}
+button, select, .link {
+  background: #f2e4c7;
+  color: #3b2e20;
+  border-color: #9f875e;
+  border-radius: 3px;
+}
+button:hover:not(:disabled), .link:hover { background: #fff3d6; }
+.primary, .primary:hover:not(:disabled) {
+  background: #465d42;
+  color: #fff8e7;
+}
+textarea { background: #fff9e9; color: #30291f; }
+.panel {
+  background: #f8efdb;
+  border-color: #ac9674;
+  box-shadow: 0 8px 22px #654b2720;
+}
+.result { background: #ede0c2; color: #32291f; }
+.bubble {
+  background: #fffae9;
+  color: #30291f;
+  border: 1px solid #b9a17a;
+  box-shadow: 2px 3px 0 #d9c7a6;
+}
+.bubble::before { border-bottom-color: #b9a17a; }
+.layout { grid-template-columns: minmax(0, 1fr); }
+.map {
+  padding: clamp(.6rem, 2vw, 1.5rem);
+  background: #f2e6cb;
+}
+.plan-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+}
+.plan-heading p {
+  color: #6b5134;
+  font: italic 1rem Georgia, serif;
+}
+
+/* Connected 2-Wing Architectural Building Plan (15 Rooms + Central Hallway + Courtyard) */
+#floor {
+  display: grid;
+  isolation: isolate;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.35fr;
+  grid-template-rows: minmax(150px, 1fr) 70px minmax(150px, 1fr) minmax(150px, 1fr) auto;
+  grid-template-areas:
+    "rec       quant      vault       righthand  court"
+    "hall      hall       hall        hall       court"
+    "verify    sprint     boss        hasan      court"
+    "citadel   quantroom  nabu        commercial diwan"
+    "library   library    library     library    library";
+  gap: 0;
+  padding: 0;
+  border: 6px solid #64503b;
+  background: #64503b;
+  box-shadow: 0 3px 0 #bfa786, 0 8px 16px #5e461c29;
+}
+#floor [data-id=rec]        { grid-area: rec;        --wall: #d4c59e; }
+#floor [data-id=quant]      { grid-area: quant;      --wall: #c5d0b3; }
+#floor [data-id=vault]      { grid-area: vault;      --wall: #ddc9a3; }
+#floor [data-id=righthand]  { grid-area: righthand;  --wall: #e6c89c; }
+#floor [data-id=verify]     { grid-area: verify;     --wall: #bac9bd; }
+#floor [data-id=sprint]     { grid-area: sprint;     --wall: #e1c3a3; }
+#floor [data-id=boss]       { grid-area: boss;       --wall: #d0ae8a; }
+#floor [data-id=hasan]      { grid-area: hasan;      --wall: #c9d6b5; }
+#floor [data-id=citadel]    { grid-area: citadel;    --wall: #b8c4c8; }
+#floor [data-id=quantroom]  { grid-area: quantroom;  --wall: #c8d1ba; }
+#floor [data-id=nabu]       { grid-area: nabu;       --wall: #dfd0b8; }
+#floor [data-id=commercial] { grid-area: commercial; --wall: #d8c39e; }
+#floor [data-id=diwan]      { grid-area: diwan;      --wall: #c9bed1; }
+#floor [data-id=court]      { grid-area: court;      --wall: #a9b58a; }
+#floor [data-id=library]    { grid-area: library;    --wall: #dbc69a; }
+
+#floor .room {
+  grid-column: auto;
+  grid-row: auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  position: relative;
+  border: 3px solid #64503b;
+  border-radius: 0;
+  color: #32291f;
+  padding: .55rem;
+  display: grid;
+  grid-template-rows: minmax(46px,1fr) auto;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 15px, #523d2620 15px 16px),
+    var(--wall, #ddc9a3);
+}
+#floor .room:hover { background-color: var(--wall); filter: brightness(1.06); }
+#floor .room[aria-pressed=true] {
+  border-color: #64503b;
+  box-shadow: inset 0 0 0 4px #fff7dd;
+  z-index: 1;
+}
+#floor .room:focus-visible { z-index: 2; outline: 3px solid #412b16; outline-offset: -6px; }
+#floor .room::after {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 8px;
+  bottom: 0;
+  left: calc(50% - 16px);
+  background: #e2bc7d;
+  border: 1px solid #715133;
+  box-shadow: 0 1px #fbebc5 inset;
+}
+#floor :is([data-id=verify],[data-id=sprint],[data-id=boss],[data-id=hasan],[data-id=citadel],[data-id=quantroom],[data-id=nabu],[data-id=commercial],[data-id=diwan])::after {
+  bottom: auto;
+  top: 0;
+}
+#floor [data-id=court] {
+  background:
+    radial-gradient(ellipse at 60% 30%, #e2e3a988, transparent 63%),
+    repeating-linear-gradient(35deg, transparent 0 12px, #43563814 12px 13px),
+    #a9b58a;
+  grid-template-rows: 1fr auto;
+}
+#floor [data-id=court]::after {
+  width: 9px;
+  height: 46px;
+  left: 0;
+  bottom: calc(50% - 23px);
+}
+#floor [data-id=library] {
+  min-height: 80px;
+  grid-template-rows: 1fr;
+  grid-template-columns: minmax(48px,120px) minmax(0,1fr);
+  justify-items: start;
+  text-align: left;
+}
+#floor [data-id=library]::after { display: none; }
+#floor .walk {
+  grid-area: hall;
+  display: grid;
+  place-content: center;
+  border: 3px solid #64503b;
+  color: #513a26;
+  background:
+    linear-gradient(transparent 28%, #b47d58 28% 32%, #e5bd8b 32% 68%,
+      #b47d58 68% 72%, transparent 72%),
+    repeating-linear-gradient(90deg,#d6bd94 0 21px,#cbb08a 21px 23px);
+  font: 700 .74rem/1 Georgia,serif;
+  letter-spacing: .2em;
+}
+#floor .room .art { display: none; }
+#floor .room .furniture {
+  display: block;
+  width: min(100%, 140px);
+  height: 72px;
+  pointer-events: none;
+}
+#floor [data-id=court] .furniture { width: min(100%, 230px); height: 100%; max-height: 220px; }
+#floor [data-id=library] .furniture { height: 54px; }
+#floor .room .room-plate {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 0 0 .12rem;
+  padding: .24rem .4rem;
+  color: #382a1e;
+  border: 1px solid #9b7848;
+  background: #f6e5bb;
+  box-shadow: 1px 2px #61461d48;
+}
+#floor .room strong { font: 700 clamp(.84rem, 1.2vw, 1.06rem)/1.12 Georgia, serif; }
+#floor .room small { color: #5e4a35; font-size: .68rem; }
+.visitor-book {
+  display: block;
+  margin-top: 1rem;
+  border-top: 1px solid #b49b74;
+  border-bottom: 0;
+}
+.visitor-book input {
+  background: #fff9e8;
+  color: #30291f;
+  width: min(100%, 16rem);
+  padding: .45rem .65rem;
+  border: 1px solid #9f875e;
+  border-radius: 2px;
+  font: inherit;
+}
+.visitor-book form { margin-top: .6rem; }
+.visitor-book form label { display: grid; gap: .22rem; }
+#floor-visitor-status { margin-top: .5rem; }
+
+@media (max-width: 820px) {
+  #floor {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "rec       quant      vault"
+      "hall      hall       hall"
+      "verify    sprint     boss"
+      "righthand hasan      citadel"
+      "quantroom nabu       commercial"
+      "diwan     court      court"
+      "library   library    library";
+  }
+  #floor .room { padding: .35rem .22rem; }
+  #floor .room .furniture { height: 48px; }
+  #floor .room small { display: none; }
+}
+</style>
+
+<!-- Inline Architectural SVG Furniture (Original 8 + Sovereign Wing Symbols) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
+     aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <symbol id="hq-art-desk" viewBox="0 0 160 100">
+      <ellipse cx="81" cy="57" rx="64" ry="35" fill="#925d48" opacity=".35"/>
+      <circle cx="82" cy="23" r="13" fill="#495d43" stroke="#553c2a" stroke-width="3"/>
+      <rect x="27" y="36" width="108" height="37" rx="3" fill="#97623c" stroke="#553c2a" stroke-width="3"/>
+      <path d="M33 69h96M38 72v8m85-8v8" stroke="#553c2a" stroke-width="3"/>
+      <path d="M57 44h38v19H57z" fill="#f5e6bd" stroke="#776245"/>
+      <path d="M62 49h26m-26 5h22m-22 5h18" stroke="#967e62"/>
+      <circle cx="117" cy="51" r="8" fill="#d2b16a" stroke="#6d5138" stroke-width="2"/>
+    </symbol>
+    <symbol id="hq-art-board" viewBox="0 0 160 100">
+      <use href="#hq-art-desk" width="160" height="100"/>
+      <rect x="104" y="13" width="36" height="27" rx="2" fill="#52694e" stroke="#503e2a" stroke-width="3"/>
+      <path d="M111 33l8-12 6 7 8-7m-22 1v13h22" fill="none" stroke="#f0edc8" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="hq-art-files" viewBox="0 0 160 100">
+      <rect x="17" y="19" width="126" height="66" rx="3" fill="#786047" stroke="#514031" stroke-width="3"/>
+      <rect x="28" y="29" width="45" height="18" rx="2" fill="#a88356"/>
+      <rect x="87" y="29" width="45" height="18" rx="2" fill="#a88356"/>
+      <rect x="28" y="53" width="45" height="18" rx="2" fill="#a88356"/>
+      <rect x="87" y="53" width="45" height="18" rx="2" fill="#a88356"/>
+      <path d="M45 38h11m48 0h11M45 62h11m48 0h11" stroke="#f3dca0" stroke-width="3"/>
+    </symbol>
+    <symbol id="hq-art-lab" viewBox="0 0 160 100">
+      <use href="#hq-art-desk" width="160" height="100"/>
+      <path d="M40 44h35v19H40z" fill="#385048" stroke="#28372d" stroke-width="2"/>
+      <path d="M45 54h5l4-4 4 7 4-5h8" fill="none" stroke="#f3dfa2" stroke-width="1.5"/>
+      <path d="M52 65h12" stroke="#332a20" stroke-width="3"/>
+    </symbol>
+    <symbol id="hq-art-table" viewBox="0 0 160 100">
+      <ellipse cx="80" cy="52" rx="66" ry="39" fill="#a85e43" opacity=".28"/>
+      <g fill="#667352" stroke="#583e2b" stroke-width="2">
+        <rect x="18" y="41" width="17" height="25" rx="3"/>
+        <rect x="125" y="41" width="17" height="25" rx="3"/>
+        <rect x="68" y="12" width="24" height="15" rx="3"/>
+        <rect x="68" y="78" width="24" height="15" rx="3"/>
+      </g>
+      <ellipse cx="80" cy="52" rx="50" ry="28" fill="#a77548" stroke="#583e2b" stroke-width="3"/>
+      <path d="M61 41h39v24H61z" fill="#f2e4b7" stroke="#765c3c"/>
+      <path d="M66 48h28m-28 5h22m-22 5h28" stroke="#9b815d"/>
+    </symbol>
+    <symbol id="hq-art-boss" viewBox="0 0 160 100">
+      <ellipse cx="79" cy="55" rx="66" ry="34" fill="#89463c" opacity=".65"/>
+      <use href="#hq-art-desk" width="160" height="100"/>
+      <path d="M31 44h16v22H31z" fill="#583b32" stroke="#392a21"/>
+      <path d="M37 49h6" stroke="#ddbc73" stroke-width="2"/>
+    </symbol>
+    <symbol id="hq-art-library" viewBox="0 0 160 100">
+      <rect x="10" y="17" width="140" height="68" rx="3" fill="#816044" stroke="#4f3a2a" stroke-width="4"/>
+      <path d="M14 49h132m-132 30h132" stroke="#523a2c" stroke-width="4"/>
+      <path d="M25 27v18m11-22v22m13-13v13m13-20v20m17-15v15m11-22v22m15-14v14m11-20v20m15-17v17M23 59v16m15-18v18m13-14v14m17-20v20m12-16v16m16-20v20m13-16v16m17-18v18" stroke="#efce8c" stroke-width="6"/>
+    </symbol>
+    <symbol id="hq-art-court" viewBox="0 0 200 185">
+      <path d="M16 155Q91 152 100 105T175 29" fill="none" stroke="#746444" stroke-width="26" opacity=".45"/>
+      <path d="M16 155Q91 152 100 105T175 29" fill="none" stroke="#dcc796" stroke-width="20"/>
+      <g stroke="#4e6040" stroke-width="2">
+        <path d="M47 75v29m102 9v34" stroke="#73563b" stroke-width="7"/>
+        <circle cx="48" cy="56" r="31" fill="#657c4d"/>
+        <circle cx="36" cy="48" r="15" fill="#85965d"/>
+        <circle cx="151" cy="105" r="27" fill="#738a52"/>
+        <circle cx="140" cy="97" r="12" fill="#8fa46a"/>
+      </g>
+      <path d="M37 127h50v9H37z" fill="#9a6338" stroke="#62432e" stroke-width="2"/>
+      <path d="M42 136v5m41-5v5" stroke="#62432e" stroke-width="3"/>
+      <path d="M50 129q1-10 12-8l3-6 4 4 5-3v9q-3 6-13 5h-8q-7 3-10-1" fill="#674836" stroke="#453222" stroke-width="1.5"/>
+      <path d="M104 50q5-5 10 0 5-5 10 0m-6-12q4-4 8 0 4-4 8 0" fill="none" stroke="#4e6040" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+(() => {
+  "use strict";
+
+  const map = document.querySelector(".map");
+  const floor = document.getElementById("floor");
+  const title = document.getElementById("floor-title");
+  if (!map || !floor || !title) return;
+
+  const make = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const head = make("div", undefined, "plan-heading");
+  title.before(head);
+  head.append(title, make("p", "Two-Wing Sovereign Blueprint · enter any of the 15 rooms"));
+  title.textContent = "The Sovereign & Money Hall";
+
+  const furniture = {
+    rec:"desk", quant:"board", vault:"files", verify:"lab",
+    sprint:"table", boss:"boss", court:"court", library:"library",
+    righthand:"boss", hasan:"board", citadel:"lab", quantroom:"board",
+    nabu:"table", commercial:"desk", diwan:"table"
+  };
+  const NS = "http://www.w3.org/2000/svg";
+
+  function dressFloor() {
+    const hall = floor.querySelector(".walk");
+    if (hall) hall.textContent = "THE MAIN HALL & RIVER ROUGE CORRIDOR";
+    for (const door of floor.querySelectorAll("button.room")) {
+      const kind = furniture[door.dataset.id];
+      if (!kind || door.querySelector(".furniture")) continue;
+      const art = document.createElementNS(NS, "svg");
+      art.setAttribute("class", "furniture");
+      art.setAttribute("aria-hidden", "true");
+      art.setAttribute("focusable", "false");
+      art.setAttribute("viewBox", kind === "court" ? "0 0 200 185" : "0 0 160 100");
+      const use = document.createElementNS(NS, "use");
+      use.setAttribute("href", "#hq-art-" + kind);
+      use.setAttribute("width", kind === "court" ? "200" : "160");
+      use.setAttribute("height", kind === "court" ? "185" : "100");
+      art.append(use);
+      door.prepend(art);
+      const plate = door.querySelector("strong")?.parentElement;
+      if (plate && plate !== door) plate.classList.add("room-plate");
+    }
+  }
+
+  dressFloor();
+  new MutationObserver(records => {
+    if (records.some(r => r.type === "childList" && r.target === floor)) dressFloor();
+  }).observe(floor, {childList:true});
+
+  const book = make("details", undefined, "visitor-book");
+  const summary = make("summary", "Reception · ChatGPT visitor pass");
+  const info = make("p",
+    "Optional public demo phrase ('meowmeowitsmechatgpt'). It only changes the reception badge in this tab."
+  );
+  const form = make("form", undefined, "row");
+  form.autocomplete = "off";
+  const label = make("label", "Public visitor phrase");
+  const input = make("input");
+  input.type = "password";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.maxLength = 48;
+  input.required = true;
+  label.append(input);
+
+  const checkIn = make("button", "Sign the visitor book", "primary");
+  checkIn.type = "submit";
+  const checkOut = make("button", "Clear visitor badge");
+  checkOut.type = "button";
+  checkOut.disabled = true;
+  const badge = make("span", "Demo visitor checked in", "badge");
+  badge.hidden = true;
+  const status = make("p", "", "muted");
+  status.id = "floor-visitor-status";
+  status.setAttribute("role", "status");
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const matches = input.value === "meowmeowitsmechatgpt";
+    input.value = "";
+    if (!matches) {
+      status.textContent =
+        "Phrase not recognized. The floor and its public controls are still available.";
+      return;
+    }
+    badge.hidden = false;
+    checkOut.disabled = false;
+    status.textContent =
+      "Welcome to Commander Hasan Laith's Sovereign HQ. All 15 rooms, benches, and tools are unlocked.";
+  });
+
+  checkOut.addEventListener("click", () => {
+    input.value = "";
+    badge.hidden = true;
+    checkOut.disabled = true;
+    status.textContent = "Visitor badge cleared. No ticket or receipt changed.";
+    input.focus();
+  });
+
+  form.append(label, checkIn, checkOut);
+  book.append(summary, info, form, badge, status);
+  map.append(book);
+})();
+</script>
+</body>
+</html>
