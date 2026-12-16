@@ -48,7 +48,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.87rem/1.53 ui-monospace,mo
     <button id="motion" type="button" aria-pressed="false">Pause ambience</button>
     <button id="lsd-btn" type="button" aria-pressed="false">400μg Hoffman-Erkidu Dream</button>
     <button id="evolve-btn" type="button">Evolve Agent Genome</button>
-    <button id="test" type="button" class="primary">Run 25 checks</button>
+    <button id="test" type="button" class="primary">Run 28 checks</button>
   </div>
   <p id="test-result" role="status"></p>
 </header>
@@ -363,12 +363,20 @@ const rooms={
     "[IMAM AL-GHAZALI — TAHAFUT]: Cotton does not burn merely because fire touches it! Conjunction ('indahu) is not causation (bihi)—provide a negative control and causal identification!",
     "[RENÉ DESCARTES & SLAVOJ ŽIŽEK]: *SNIFF* Survive the Evil Demon with two orthogonal channels, and flush the 'Unknown Known' fetishistic disavowal of fake assisted KPIs!",
     "[TAMIM AL-BARGHOUTI & IBN KHALDUN]: Never trade a century of sovereign dignity for a five-minute trinket, and keep your Muqaddimah 'Asabiyyah above 60/100 against senile bureaucratic luxury!"]},
+  uncertainty:{name:"Hall of Uncertainty",who:"Putin lens · MythBusters lenses · Rasputin lens",field:"Evidence review and bounded resilience",art:"🔬 🕯️",talk:[
+    "[PUTIN LENS, FICTIONAL]: Prefer corroborated official information over conjecture. What is established?",
+    "[MYTHBUSTERS LENSES, FICTIONAL]: Can we test this safely? Define one measurable prediction and a stopping rule.",
+    "[RASPUTIN LENS, FICTIONAL]: A compelling prophecy is still a story, not a forecast. Separate folklore from evidence."]},
   library:{name:"Research Library",who:"Research Notes & CV Papers",field:"Eleven working papers & theorems",art:"▥ ▤",talk:[
     "Every note has a method, a counterexample, and a deterministic gate rule.",
     "Includes Hasan Laith's November 2026 CV papers alongside Operations HQ notes."]}
 };
 
 const papers={
+  uncertainty:["U-01 · A claim is not a threat",
+    "Classify claims by evidence quality; propose one reasonable precaution and one test where useful.",
+    "An unverified rumor does not establish danger; a confirmed service outage supports ordinary continuity planning.",
+    "Stop once the reasonable safeguard is identified. Do not monitor people or generate additional imagined threats."],
   rec:["R-01 · One obligation, one recovery",
     "Join invoice, credit, remittance, processor payout and bank post by evidence, not amount alone.",
     "Synthetic: invoice 100, credit 20, applied receipt 50. Open balance 30. A matched deposit of 50 is not a second claim.",
@@ -930,6 +938,24 @@ function boss(out){
   out.append(f,ol,status,row);refresh();
 }
 
+function uncertaintyVerdict(kind){
+  const cases={
+    outage:["Verified service interruption (fictional)","Use ordinary backup power and official status updates. Finish once service is restored or the backup plan is in place."],
+    rumor:["Unverified public rumor (fictional)","Do not infer danger. Consult one authoritative source if action is needed; otherwise leave unresolved and stop."],
+    folklore:["Historical prophecy (fictional)","Treat as cultural material, not actionable evidence. No emergency action warranted."],
+    drill:["Scheduled emergency drill (fictional)","Check emergency contacts and supplies, record gaps, conclude the exercise."]
+  };
+  return cases[kind]||["Unknown","No action without evidence."];
+}
+function uncertaintyBench(out){
+  out.append(node("h3","Bounded evidence exercise"),node("p","Authored fictional examples only. The participants are fictional lenses, not real people or independent experts.","muted"));
+  const select=node("select");
+  for(const [v,label] of [["outage","Confirmed service outage"],["rumor","Unverified rumor"],["folklore","Apocalyptic folklore"],["drill","Emergency readiness drill"]])select.append(option(label,v));
+  select.setAttribute("aria-label","Select fictional scenario");
+  const result=node("div","Select a scenario, then evaluate it.","result");result.setAttribute("role","status");
+  const run=btn("Evaluate once",()=>{const [status,action]=uncertaintyVerdict(select.value);result.textContent=status+" — "+action;wire("Bounded evidence exercise completed.");});
+  out.append(select,run,result);
+}
 function render(focus=false){
   renderMap();
   const k=state.room,r=rooms[k],out=$("room"),h=node("h2",r.name);
@@ -954,6 +980,7 @@ function render(focus=false){
   if(k==="nabu")nabuBench(out);
   if(k==="commercial")commercialBench(out);
   if(k==="diwan")diwanBench(out);
+  if(k==="uncertainty")uncertaintyBench(out);
   if(k==="library")Object.keys(papers).forEach(id=>out.append(paper(id)));
   const target={
     rec:"REC",quant:"SPR",vault:"AST",verify:"AST",sprint:"SPR",
@@ -977,6 +1004,7 @@ function makeBrief(){
     nabu:"Act as the 12-Seat UN Language Synod (6 Poets + 6 Linguists across AR/ZH/EN/FR/RU/ES) enforcing Nabu's typed language graph, 'Exposure Is Not Mastery' assistance discounting, and reproducible policy replay.",
     commercial:"Act as the SNC Consulting & Online Business Syndicate (Dantzig-9000 LP feasibility, Alex Hormozi LTV:CAC, patio11 B2B pricing, Charlie Munger P10 inversion, David Ogilvy ROAS).",
     diwan:"Act as the 5-Chair Philosophical Diwan (Al-Ghazali Tahafut, Descartes Evil Demon, Tamim al-Barghouti sovereign dignity, Slavoj Žižek Unknown Knowns, Ibn Khaldun Muqaddimah 'Asabiyyah).",
+    uncertainty:"Review one generic fictional preparedness scenario from a corroboration, experimental testing and folklore lens. Separate facts from conjecture; give one proportionate action and stop. No personal surveillance, threat hunting or diagnosis.",
     boss:"Adversarially review one public/demo packet. List missing evidence and give BLOCKED or READY FOR HUMAN REVIEW."
   }[k];
   const active=lessons.filter(l=>state.adopted.has(l.id)&&l.notes.includes(k))
@@ -1064,8 +1092,11 @@ $("test").addEventListener("click",()=>{
     ["Constitutional bound blocks illegal Nabu mutation",()=>mutateCouncilParam("nabu",-100).ok===false],
     ["Sovereign packet requires 4 checks",()=>missing("SOV",new Set(),{}).length===4],
     ["Hasan-Diwan peer amendment adds Tahafut check",()=>required("SOV",new Set(["hd"])).length===5],
-    ["All 15 rooms registered",()=>Object.keys(rooms).length===15],
-    ["All 11 research papers registered",()=>Object.keys(papers).length===11],
+    ["All 16 rooms registered",()=>Object.keys(rooms).length===16],
+    ["Rumors do not establish danger",()=>uncertaintyVerdict("rumor")[1].includes("Do not infer danger")],
+    ["Folklore not actionable",()=>uncertaintyVerdict("folklore")[1].includes("No emergency action")],
+    ["Confirmed outage has finite action",()=>uncertaintyVerdict("outage")[1].includes("Finish once")],
+    ["All 12 research papers registered",()=>Object.keys(papers).length===12],
     ["Genome starts at non-negative generation",()=>genome.generation>=0]
   ];
   const failed=[];
@@ -1073,9 +1104,9 @@ $("test").addEventListener("click",()=>{
   const out=$("test-result");out.className="result "+(failed.length?"bad":"good");
   out.textContent=`${cases.length-failed.length}/${cases.length} deterministic & sovereign checks passed.`+
     (failed.length?" Failed: "+failed.join(", "):" All Queue, Erkidu, Nabu, Pareto-II CBCV, Diwan & Genome laws verified.");
-  wire("25 built-in sovereign & operational logic checks completed.");
+  wire("28 built-in sovereign & operational logic checks completed.");
 });
-render();makeBrief();wire("Sovereign & Money Hall opened. All 15 rooms active.");
+render();makeBrief();wire("Sovereign & Money Hall opened. All 16 rooms active.");
 </script>
   <style>
 /* Architectural skin for Operations HQ & Sovereign Wing. No image, font, or network dependency. */
@@ -1158,6 +1189,7 @@ textarea { background: #fff9e9; color: #30291f; }
     "hall      hall       hall        hall       court"
     "verify    sprint     boss        hasan      court"
     "citadel   quantroom  nabu        commercial diwan"
+    "uncertainty uncertainty uncertainty uncertainty uncertainty"
     "library   library    library     library    library";
   gap: 0;
   padding: 0;
@@ -1180,6 +1212,7 @@ textarea { background: #fff9e9; color: #30291f; }
 #floor [data-id=diwan]      { grid-area: diwan;      --wall: #c9bed1; }
 #floor [data-id=court]      { grid-area: court;      --wall: #a9b58a; }
 #floor [data-id=library]    { grid-area: library;    --wall: #dbc69a; }
+#floor [data-id=uncertainty] {grid-area: uncertainty; --wall: #d4c1b2;}
 
 #floor .room {
   grid-column: auto;
@@ -1309,6 +1342,7 @@ textarea { background: #fff9e9; color: #30291f; }
       "righthand hasan      citadel"
       "quantroom nabu       commercial"
       "diwan     court      court"
+      "uncertainty uncertainty uncertainty"
       "library   library    library";
   }
   #floor .room { padding: .35rem .22rem; }
@@ -1407,14 +1441,14 @@ textarea { background: #fff9e9; color: #30291f; }
   };
   const head = make("div", undefined, "plan-heading");
   title.before(head);
-  head.append(title, make("p", "Two-Wing Sovereign Blueprint · enter any of the 15 rooms"));
+  head.append(title, make("p", "Two-Wing Sovereign Blueprint · enter any of the 16 rooms"));
   title.textContent = "The Sovereign & Money Hall";
 
   const furniture = {
     rec:"desk", quant:"board", vault:"files", verify:"lab",
     sprint:"table", boss:"boss", court:"court", library:"library",
     righthand:"boss", hasan:"board", citadel:"lab", quantroom:"board",
-    nabu:"table", commercial:"desk", diwan:"table"
+    nabu:"table", commercial:"desk", diwan:"table", uncertainty:"board"
   };
   const NS = "http://www.w3.org/2000/svg";
 
@@ -1484,7 +1518,7 @@ textarea { background: #fff9e9; color: #30291f; }
     badge.hidden = false;
     checkOut.disabled = false;
     status.textContent =
-      "Welcome to Commander Hasan Laith's Sovereign HQ. All 15 rooms, benches, and tools are unlocked.";
+      "Welcome to Commander Hasan Laith's Sovereign HQ. All 16 rooms, benches, and tools are unlocked.";
   });
 
   checkOut.addEventListener("click", () => {
